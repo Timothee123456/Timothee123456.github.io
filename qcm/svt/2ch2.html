@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QCM SVT 2nde – Sexualité & procréation</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f5f1;--card:#fff;--tx:#1d1d1f;--mu:#666;--bd:#d9d6cc;--ac:#c2185b;--ok:#1b7a3d;--okb:#e3f4e8;--ko:#b3261e;--kob:#fbe6e4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#16161a;--card:#202026;--tx:#eee;--mu:#a0a0a8;--bd:#3a3a44;--ac:#f06292;--ok:#6fd48f;--okb:#17301f;--ko:#ff8a80;--kob:#3a1c1a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#16161a;--card:#202026;--tx:#eee;--mu:#a0a0a8;--bd:#3a3a44;--ac:#f06292;--ok:#6fd48f;--okb:#17301f;--ko:#ff8a80;--kob:#3a1c1a}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+h1{font-family:Georgia,serif;font-size:1.7rem;margin:.2em 0}
+.sub{color:var(--mu);margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 12px;border-radius:99px;cursor:pointer;font:inherit;font-size:.9rem}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.bar{height:6px;background:var(--bd);border-radius:9px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mu);font-size:.85rem;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px}
+.th{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ac);font-weight:700}
+.q{font-size:1.1rem;font-weight:600;margin:6px 0 14px}
+.o{display:block;width:100%;text-align:left;background:var(--bg);color:var(--tx);border:1.5px solid var(--bd);border-radius:10px;padding:11px 13px;margin:8px 0;font:inherit;cursor:pointer}
+.o:hover:not(:disabled){border-color:var(--ac)}
+.o.ok{background:var(--okb);border-color:var(--ok)}.o.ko{background:var(--kob);border-color:var(--ko)}
+.ex{margin-top:12px;padding:12px;border-left:4px solid var(--ac);background:var(--bg);border-radius:6px;font-size:.95rem}
+.btn{margin-top:14px;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:11px 20px;font:inherit;font-weight:600;cursor:pointer}
+.big{font-size:3rem;font-family:Georgia,serif;margin:0}
+.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd)}
+.tg{float:right;background:none;border:1px solid var(--bd);color:var(--tx);border-radius:8px;padding:4px 10px;cursor:pointer}
+</style></head><body><main>
+<button class="tg" id="tg" aria-label="Thème">◐</button>
+<h1>QCM de révision – SVT 2nde</h1>
+<p class="sub">Sexualité & procréation · questions difficiles, basées sur les bilans et les activités. Une seule bonne réponse par question.</p>
+<div class="chips" id="chips"></div>
+<div id="app"></div>
+</main>
+<script>
+const T={D:"Déterminisme du sexe",O:"Organes génitaux",C:"Contraception",P:"PMA",N:"Cerveau & plaisir"};
+// [thème, question, [bonne réponse, faux1, faux2, faux3], explication]
+const Q=[
+["D","Un embryon de souris XX reçoit par transgénèse le gène SRY. Que se passe-t-il ?",["Ses gonades indifférenciées évoluent en testicules","Il reste XX donc développe des ovaires","Il devient XY","Ses gonades dégénèrent"],"SRY (bras court du chromosome Y) suffit à déclencher la différenciation des gonades en testicules, même sans chromosome Y complet."],
+["D","Chez un embryon XY dont SRY est supprimé expérimentalement, on observe à 18 jours :",["Des ovaires, des trompes, un utérus et un vagin","Des testicules sans canal déférent","Des gonades indifférenciées persistantes","Des testicules et un utérus"],"Sans SRY, les gonades se différencient en ovaires : le sexe chromosomique XY ne suffit pas, c’est le gène SRY qui contrôle la différenciation."],
+["D","Avant le 14e jour de développement embryonnaire, les embryons XX et XY :",["Ont des gonades indifférenciées et les deux paires de canaux (Wolff et Müller)","Ont déjà des testicules ou des ovaires","Diffèrent par leurs canaux uniquement","Ont uniquement des canaux de Wolff"],"Le stade est indifférencié chez les deux sexes : la différenciation dépend ensuite de la présence de SRY."],
+["D","Quel est l’ordre correct du déterminisme du sexe masculin ?",["Gène SRY → gonades différenciées en testicules → testostérone → caractères sexuels secondaires","Testostérone → gène SRY → testicules → caractères secondaires","Testicules → SRY → testostérone → caryotype","Caractères secondaires → testostérone → SRY → testicules"],"Sexe génétique (SRY) → sexe chromosomique (XY) → sexe phénotypique (testicules, hormone, caractères secondaires)."],
+["D","Un homme XX (syndrome de la Chapelle, 1/20 000) possède SRY. Quelle explication est la plus cohérente ?",["Lors de la méiose paternelle, une translocation a transféré SRY du Y vers le X","SRY est apparu spontanément sur un chromosome 22","Il a reçu deux Y","La testostérone a modifié son caryotype"],"La translocation (échange de matériel entre chromosomes sexuels lors de la méiose) peut placer SRY sur un X : le spermatozoïde X transloqué donne un individu XX masculin."],
+["D","Un chapon (coq castré avant maturité) reçoit de la testostérone : la crête passe de 5 mm (0,45 ng/mL) à 20 mm (5 ng/mL). Conclusion rigoureuse ?",["La testostérone testiculaire contrôle le développement du caractère sexuel secondaire, de façon dose-dépendante","La testostérone est produite par la crête","La castration supprime le sexe génétique","La crête détermine le sexe"],"Castration = crête réduite ; injection = restauration proportionnelle à la dose : les testicules agissent via la testostérone sur un organe cible."],
+["D","Chez la souris castrée, le taux de testostérone chute puis, après injection, remonte à 48 nM à 12 h et revient à la normale à 144 h. Cela montre que :",["Les testicules sont la source principale de testostérone, et l’effet de l’injection est transitoire","La testostérone est stockée définitivement","La castration augmente la testostérone","L’injection supprime les testicules"],"Taux bas après castration → testicules producteurs ; l’hormone injectée est éliminée progressivement."],
+["O","Quel couple « cellules → rôle » est exact chez l’homme ?",["Cellules interstitielles → produisent la testostérone ; cellules germinales → donnent les spermatozoïdes par méiose","Cellules de Sertoli → produisent la testostérone","Cellules germinales → produisent la testostérone","Cellules interstitielles → donnent les spermatozoïdes"],"La testostérone, produite en continu par les cellules interstitielles, stimule la production des gamètes à partir des cellules germinales dans les tubes séminifères."],
+["O","Au microscope, un testicule prépubère comparé à un testicule post-pubère :",["Sans spermatozoïdes dans les tubes séminifères, alors que le taux de testostérone est très bas","Avec spermatozoïdes mais testostérone basse","Sans tubes séminifères","Identique, seule la bourse change"],"À la puberté, la testostérone passe de quelques ng/dL à plus de 400 : le testicule devient fonctionnel."],
+["O","Pourquoi parle-t-on d’une corrélation (et non d’une preuve de causalité) dans l’activité sur les lames d’ovaire ?",["Les observations montrent une coïncidence hormones / développement ; l’organe cible est déduit, pas démontré par l’observation seule","Parce que les hormones n’agissent pas sur l’ovaire","Parce que les lames sont fausses","Parce que l’ovaire ne produit pas d’hormone"],"Les docs établissent un lien entre taux hormonal et tissu observé ; la causalité s’appuie sur les expériences (ex. castration/injection)."],
+["O","Après l’ovulation, la structure observée dans l’ovaire est :",["Un corps jaune volumineux, sans antrum ni ovule","Un follicule mûr avec antrum","Un follicule primordial","Un endomètre"],"Le follicule libère l’ovule (14e jour) puis se transforme en corps jaune, qui dure environ 2 semaines."],
+["O","Quelle affirmation sur les hormones ovariennes est exacte ?",["Le follicule puis le corps jaune produisent les hormones ovariennes ; les œstrogènes ont pour cibles l’ovaire et l’utérus","Seul le corps jaune produit des œstrogènes","La progestérone est produite par l’utérus","Les œstrogènes n’agissent que sur l’utérus"],"Œstrogènes : follicules et corps jaune ; ils agissent sur l’utérus (muqueuse) et sur l’ovaire (et le cerveau par rétrocontrôle)."],
+["O","Dans l’utérus, en fin de cycle par rapport au début :",["La muqueuse (endomètre) est beaucoup plus développée, sous l’effet des hormones ovariennes","Le myomètre disparaît","L’endomètre est plus mince","Le périmétrium s’épaissit"],"Les œstrogènes puis la progestérone (pic vers le 21e jour) développent l’endomètre ; la progestérone met fin aux contractions musculaires."],
+["O","À la naissance, les organes génitaux sont :",["Différenciés entre garçon et fille mais non fonctionnels jusqu’à la puberté","Indifférenciés","Fonctionnels dès la naissance","Différenciés uniquement chez le garçon"],"La mise en place de l’organisation et de la fonctionnalité des appareils sexuels se fait de la fécondation à la puberté."],
+["O","Quelles sont les 4 étapes de l’action d’une hormone ?",["Libération dans le sang → circulation → fixation sur l’organe cible → réponse","Fixation → libération → circulation → réponse","Circulation nerveuse → libération → réponse → fixation","Réponse → libération → fixation → circulation"],"Une hormone est libérée dans le sang par un organe, circule, se fixe sur l’organe cible et déclenche sa réponse."],
+["C","Une molécule agoniste de la progestérone :",["Active les récepteurs de la progestérone sur les cellules cibles","Bloque ces récepteurs","Détruit la progestérone","Est produite par l’ovaire"],"Agoniste = active ; antagoniste = bloque. Une molécule exogène vient de l’extérieur du corps."],
+["C","Pourquoi le lévonorgestrel et la progestérone peuvent-ils agir sur le même récepteur ?",["Leurs formes 3D sont similaires : ils s’ajustent au récepteur comme une clé dans une serrure","Ils ont la même formule exacte","Ils sont tous deux endogènes","Le récepteur est non sélectif"],"La comparaison sur Libmol montre des similarités de forme 3D qui expliquent le « leurre » du récepteur."],
+["C","Comment la pilule quotidienne (agoniste de la progestérone / des œstrogènes) empêche-t-elle l’ovulation ?",["Elle exerce un rétrocontrôle négatif sur hypothalamus/hypophyse : FSH et LH restent basses, pas de pic de LH","Elle bloque les trompes","Elle détruit les spermatozoïdes","Elle stimule l’hypophyse"],"Hormones de synthèse constantes → rétrocontrôle négatif (doc. 1) → plus de pic de LH → pas d’ovulation → pas de grossesse."],
+["C","Le lévonorgestrel pris 2 jours avant l’ovulation (doc. 2) :",["Supprime le pic de LH (≈ 2000 u.a. contre < 750), donc retarde ou empêche l’ovulation","Augmente le pic de LH","Agit après la nidation","Bloque FSH uniquement"],"La contraception d’urgence n’est efficace que si prise avant le pic de LH ; elle est moins efficace et plus toxique que la pilule quotidienne."],
+["C","Le RU486 (mifépristone) est antagoniste de la progestérone. Son effet :",["Bloque les récepteurs utérins : la muqueuse se détériore, la grossesse (après nidation) est interrompue","Empêche l’ovulation","Empêche la fécondation","Stimule le corps jaune"],"C’est une molécule contragestive (IVG médicamenteuse), pas contraceptive : une grossesse commence à la nidation."],
+["C","Le DMAU, « pilule masculine » expérimentale, agoniste de la testostérone, agit par :",["Rétrocontrôle négatif sur l’hypothalamus et l’hypophyse, réduisant LH/FSH et la production de spermatozoïdes","Blocage des canaux déférents","Destruction des testicules","Augmentation de la LH"],"Même logique que la pilule féminine : leurre du rétrocontrôle négatif exercé naturellement par le testicule."],
+["C","Dans le fonctionnement naturel, quelle séquence est correcte ?",["Hypothalamus → GnRH → hypophyse → FSH et LH → gonades → hormones sexuelles → rétrocontrôle négatif sur hypothalamus/hypophyse","Hypophyse → GnRH → hypothalamus → LH → ovaire","Ovaire → FSH → hypophyse → GnRH","Hypothalamus → LH → testicule → GnRH"],"L’hypothalamus sécrète la GnRH, l’hypophyse FSH/LH (neurohormones), les gonades les hormones sexuelles qui freinent le complexe."],
+["C","Quelle affirmation est fausse ?",["La pilule quotidienne protège aussi des IST","La pilule du lendemain est une contraception d’urgence","Le RU486 est pris sous contrôle médical","La pilule quotidienne se prend à heure fixe"],"Aucune contraception hormonale ne protège des IST : seul le préservatif protège."],
+["P","Arthur : 8 millions de spermatozoïdes/mL (39 normalement), mobilité 12 % (> 32 %), volume 0,8 mL. Aliyah n’a aucune anomalie. PMA la plus adaptée ?",["Insémination artificielle (tri des spermatozoïdes, dépôt dans l’utérus)","FIVETE obligatoire","Citrate de clomiphène","Congélation d’embryons"],"Le tri écarte les moins mobiles et le dépôt utérin raccourcit le trajet. Si échec : ICSI ou don de sperme."],
+["P","Béatriz : l’hystérosalpingographie montre que le liquide ne passe pas dans les trompes. Cause la plus probable et PMA ?",["Obstruction tubaire (souvent suite à une IST) → FIVETE","Absence d’ovulation → clomiphène","Varicocèle → ICSI","Endométriose → insémination"],"La FIVETE contourne la trompe : fécondation in vitro puis transfert d’embryon dans l’utérus."],
+["P","Charlize : FSH < 10, LH < 5 mUI/mL et œstrogènes < 100 pg/mL en permanence. Quel diagnostic ?",["Absence de pics hormonaux, donc pas d’ovulation","Obstruction des trompes","Sperme de Lenny anormal","Endométriose"],"Normalement, un pic de FSH/LH provoque un pic d’œstrogènes puis l’ovulation vers le 14e jour."],
+["P","Pourquoi le citrate de clomiphène, antagoniste des œstrogènes, déclenche-t-il des pics de FSH et de LH ?",["Il bloque les récepteurs hypothalamiques aux œstrogènes, supprimant le rétrocontrôle négatif","Il est agoniste de la FSH","Il détruit l’ovaire","Il se fixe sur l’utérus"],"Sans freinage par les œstrogènes, hypothalamus et hypophyse libèrent FSH/LH, ce qui stimule les follicules, donc le pic d’œstrogènes (≈ 600 pg/mL) et l’ovulation."],
+["P","Quelle séquence correspond à la FIVETE ?",["Stimulation ovarienne (FSH de synthèse) → prélèvement d’ovocytes → fécondation in vitro → culture des embryons → transfert → nidation","Recueil de sperme → injection utérine → fécondation in vivo","Prélèvement → transfert → fécondation → stimulation","Fécondation in vitro → stimulation → prélèvement"],"La fécondation a lieu hors du corps ; la nidation survient dans l’utérus."],
+["P","L’ICSI se distingue de la FIVETE classique car :",["Un spermatozoïde sélectionné est injecté directement dans l’ovule à la micropipette","Elle ne nécessite pas de stimulation ovarienne","Elle se fait dans les trompes","Elle utilise du citrate de clomiphène"],"Indiquée quand le sperme est pauvre en spermatozoïdes fécondants ; la stimulation ovarienne reste nécessaire."],
+["P","Selon le doc. 1, dans la population infertile, la part des couples où l’infertilité est d’origine féminine seule est :",["33 %","21 %","39 %","7 %"],"Femmes 33 %, hommes 21 %, mixte 39 %, inexpliquée 7 % (environ 1 couple sur 5 est infertile)."],
+["N","Les expériences d’Olds et Milner (1954) sur l’autostimulation permettent de conclure que :",["Il existe des zones cérébrales dont la stimulation procure du plaisir : le système de récompense, qui renforce les actions répétées","Le plaisir dépend uniquement des hormones","Le rat ressent la douleur","Seul l’humain possède un système de récompense"],"Les rats appuient jusqu’à 6000 fois/h selon l’implantation ; ce système existe chez tous les mammifères."],
+["N","L’IRM fonctionnelle sous images érotiques montre une activité dans :",["Plusieurs aires cérébrales (plaisir non associé à une seule aire)","Une unique aire","Aucune aire corticale","Seulement l’hémisphère gauche"],"La réponse à la problématique est : plusieurs structures cérébrales sont activées (niveaux d’activité visibles par l’échelle de couleurs)."],
+["N","Des lésions du nerf pudendal peuvent entraîner :",["Une absence de plaisir : il relie organes sexuels et cerveau (fibres sensitives et motrices)","Une infertilité hormonale","Une absence de testostérone","Une perte du cortex préfrontal"],"Les messages nerveux circulent dans les deux sens entre organes sexuels et cerveau."],
+["N","Quelle est l’originalité du comportement sexuel humain par rapport aux mammifères non primates ?",["Il dépend de facteurs affectifs, cognitifs et culturels (cortex préfrontal développé) et n’est pas limité à la période de fécondité","Il est contrôlé uniquement par les hormones","Il est saisonnier","Il apparaît seulement à l’ovulation"],"Chez le rat, la castration abolit le comportement ; chez les primates (bonobo, humain) l’effet est lent et mineur."]
+];
+let sel="all",list=[],i=0,sc=0,done=false,res={};
+const $=id=>document.getElementById(id);
+const shuf=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a};
+function chips(){$("chips").innerHTML=["all",...Object.keys(T)].map(k=>`<button class="chip ${k===sel?"on":""}" data-k="${k}">${k==="all"?"Tout ("+Q.length+")":T[k]+" ("+Q.filter(q=>q[0]===k).length+")"}</button>`).join("");
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel=b.dataset.k;start()})}
+function start(){list=shuf(Q.filter(q=>sel==="all"||q[0]===sel));i=0;sc=0;res={};chips();show()}
+function show(){
+if(i>=list.length)return end();
+const q=list[i],o=shuf(q[2].map((t,n)=>({t,c:n===0})));done=false;
+$("app").innerHTML=`<div class="bar"><i style="width:${i/list.length*100}%"></i></div><div class="meta"><span>Question ${i+1} / ${list.length}</span><span>Score : ${sc}</span></div>
+<div class="card"><div class="th">${T[q[0]]}</div><div class="q">${q[1]}</div><div id="os"></div><div id="fb"></div></div>`;
+const box=$("os");o.forEach(x=>{const b=document.createElement("button");b.className="o";b.textContent=x.t;b.onclick=()=>pick(b,x.c,q,o);box.appendChild(b)})}
+function pick(b,c,q,o){if(done)return;done=true;
+const bs=[...document.querySelectorAll(".o")];bs.forEach((x,n)=>{x.disabled=true;if(o[n].c)x.classList.add("ok")});
+if(c){sc++}else b.classList.add("ko");
+res[q[0]]=res[q[0]]||[0,0];res[q[0]][1]++;if(c)res[q[0]][0]++;
+$("fb").innerHTML=`<div class="ex"><b>${c?"Correct.":"Incorrect."}</b> ${q[3]}</div><button class="btn" id="nx">${i+1<list.length?"Question suivante":"Voir mon score"}</button>`;
+$("nx").onclick=()=>{i++;show()}}
+function end(){const p=Math.round(sc/list.length*100);
+$("app").innerHTML=`<div class="card"><div class="th">Résultat</div><p class="big">${sc} / ${list.length}</p><p>${p>=85?"Excellent : tu maîtrises le chapitre.":p>=65?"Bien, mais revois les points manqués.":"À retravailler : relis les bilans puis recommence."}</p>
+${Object.keys(res).map(k=>`<div class="row"><span>${T[k]}</span><b>${res[k][0]} / ${res[k][1]}</b></div>`).join("")}
+<button class="btn" id="rs">Recommencer</button></div>`;$("rs").onclick=start}
+$("tg").onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).getPropertyValue("--bg").trim()==="#16161a";r.dataset.theme=d?"light":"dark"};
+start();
+</script></body></html>

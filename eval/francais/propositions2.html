@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammaire 2nde : La Phrase & Les Propositions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Styles personnalisés pour les animations et la lisibilité */
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .clause-highlight {
+            background: linear-gradient(120deg, #fef08a 0%, #fde047 100%);
+            border-bottom: 3px solid #eab308;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-weight: 700;
+            color: #1e293b;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Scrollbar discrète pour l'autocomplétion */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- EN-TÊTE ET NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-xl shadow-md shadow-indigo-200">
+                    Fr
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                        La Phrase &amp; les Propositions
+                    </h1>
+                    <p class="text-xs font-medium text-slate-500">Fiche de révision interactive • Niveau Seconde</p>
+                </div>
+            </div>
+
+            <!-- Onglets de navigation -->
+            <nav class="flex bg-slate-100 p-1 rounded-xl w-full sm:w-auto" role="tablist">
+                <button id="tab-cours" onclick="switchTab('cours')" role="tab" aria-selected="true"
+                    class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-white text-indigo-600 shadow-sm flex items-center justify-center gap-2">
+                    <span>📖</span> Cours simplifié
+                </button>
+                <button id="tab-exercices" onclick="switchTab('exercices')" role="tab" aria-selected="false"
+                    class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-slate-600 hover:text-slate-900 flex items-center justify-center gap-2">
+                    <span>✍️</span> Exercices interactifs
+                    <span class="bg-indigo-100 text-indigo-700 text-xs px-2 py-0.5 rounded-full font-bold">100</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ========================================================= -->
+        <!-- ONGLET 1 : COURS SIMPLIFIÉ                                -->
+        <!-- ========================================================= -->
+        <section id="view-cours" class="space-y-8 fade-in">
+
+            <!-- Bannière introductive + Sommaire rapide -->
+            <div class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-700 rounded-2xl p-6 sm:p-8 text-white shadow-lg">
+                <span class="inline-block bg-white/20 backdrop-blur-sm text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+                    Séance 5 • L'essentiel à retenir
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Maîtriser l'analyse de la phrase</h2>
+                <p class="text-indigo-100 text-sm sm:text-base max-w-2xl leading-relaxed mb-5">
+                    Une phrase commence par une <strong>majuscule</strong> et finit par une <strong>ponctuation forte</strong> (. ! ? …). 
+                    Pour l'analyser, repère d'abord les <strong>verbes conjugués</strong> : il y a autant de propositions que de verbes conjugués (sauf cas particuliers : infinitive et participiale).
+                </p>
+                <div class="flex flex-wrap gap-2 text-xs font-semibold">
+                    <a href="#sec-1" class="bg-white text-indigo-700 hover:bg-indigo-50 px-3 py-2 rounded-lg transition">I. Types de phrases</a>
+                    <a href="#sec-2" class="bg-white/15 hover:bg-white/25 text-white px-3 py-2 rounded-lg transition">II. Relations entre propositions</a>
+                    <a href="#sec-3" class="bg-white/15 hover:bg-white/25 text-white px-3 py-2 rounded-lg transition">III. Les 6 Subordonnées</a>
+                    <button onclick="switchTab('exercices')" class="ml-auto bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-4 py-2 rounded-lg shadow transition">
+                        Passer au quiz →
+                    </button>
+                </div>
+            </div>
+
+            <!-- PARTIE I : LA PHRASE -->
+            <div id="sec-1" class="scroll-mt-24 space-y-4">
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 font-extrabold flex items-center justify-center">I</span>
+                    <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Les 3 types de phrases</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Phrase nominale -->
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:border-indigo-300 transition">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">0 verbe conjugué</span>
+                            <span class="text-xl">🏷️</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-1">La phrase nominale</h4>
+                        <p class="text-sm text-slate-600 mb-3">Elle est construite autour d'un nom (ou adjectif) et ne contient <strong>aucun verbe conjugué</strong>.</p>
+                        <div class="bg-slate-50 border-l-4 border-slate-400 p-3 rounded-r-lg text-sm">
+                            <span class="text-xs font-bold text-slate-400 uppercase block mb-0.5">Exemple</span>
+                            « Soldes sur tout le stock disponible ! »
+                        </div>
+                    </div>
+
+                    <!-- Phrase simple -->
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:border-emerald-300 transition">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">1 verbe conjugué</span>
+                            <span class="text-xl">1️⃣</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-1">La phrase simple</h4>
+                        <p class="text-sm text-slate-600 mb-3">Elle contient <strong>un seul verbe conjugué</strong> : elle forme donc une seule proposition indépendante.</p>
+                        <div class="bg-emerald-50/70 border-l-4 border-emerald-500 p-3 rounded-r-lg text-sm">
+                            <span class="text-xs font-bold text-emerald-600 uppercase block mb-0.5">Exemple</span>
+                            « Le vent <u class="decoration-emerald-500 font-semibold">souffle</u> fort. »
+                        </div>
+                    </div>
+
+                    <!-- Phrase complexe -->
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:border-indigo-300 transition">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-bold">2+ verbes conjugués</span>
+                            <span class="text-xl">🔗</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-1">La phrase complexe</h4>
+                        <p class="text-sm text-slate-600 mb-3">Elle contient <strong>plusieurs verbes conjugués</strong> : il y a donc plusieurs propositions reliées entre elles.</p>
+                        <div class="bg-indigo-50/70 border-l-4 border-indigo-500 p-3 rounded-r-lg text-sm">
+                            <span class="text-xs font-bold text-indigo-600 uppercase block mb-0.5">Exemple</span>
+                            « Il <u class="decoration-indigo-500 font-semibold">finit</u> par interroger le vieux paysan qui <u class="decoration-indigo-500 font-semibold">passait</u>. »
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PARTIE II : LES PROPOSITIONS ET LEURS RELATIONS -->
+            <div id="sec-2" class="scroll-mt-24 space-y-4">
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 font-extrabold flex items-center justify-center">II</span>
+                    <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Comment les propositions sont-elles reliées ?</h3>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <!-- A. Les Indépendantes -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Cas A • Égalité</span>
+                                <h4 class="text-lg font-extrabold text-slate-900">Les propositions indépendantes</h4>
+                            </div>
+                            <span class="bg-teal-50 text-teal-700 text-xs font-semibold px-2.5 py-1 rounded-full border border-teal-200">Autonomes</span>
+                        </div>
+                        <p class="text-sm text-slate-600">
+                            Une proposition est <strong>indépendante</strong> quand elle a du sens toute seule et ne dépend d'aucune autre. Elles peuvent être reliées de deux façons :
+                        </p>
+
+                        <div class="space-y-3">
+                            <div class="bg-teal-50/60 border border-teal-200/80 rounded-xl p-4">
+                                <div class="font-bold text-teal-900 text-sm mb-1">1. La Juxtaposition</div>
+                                <p class="text-xs text-slate-600 mb-2">Posées côte à côte, séparées uniquement par un <strong>signe de ponctuation faible</strong> ( <code>,</code> &nbsp; <code>;</code> &nbsp; <code>:</code> ).</p>
+                                <p class="text-sm bg-white p-2.5 rounded-lg border border-teal-100">
+                                    « Il traversa la forêt<strong class="text-teal-700">,</strong> escalada la montagne <strong class="text-teal-700">:</strong> c'était un véritable athlète. »
+                                </p>
+                            </div>
+
+                            <div class="bg-sky-50/60 border border-sky-200/80 rounded-xl p-4">
+                                <div class="font-bold text-sky-900 text-sm mb-1">2. La Coordination</div>
+                                <p class="text-xs text-slate-600 mb-2">Reliées par une <strong>conjonction de coordination</strong> (<em>mais, ou, et, donc, or, ni, car</em>) ou un adverbe de liaison (<em>puis, cependant...</em>).</p>
+                                <p class="text-sm bg-white p-2.5 rounded-lg border border-sky-100">
+                                    « Le soleil brillait <strong class="text-sky-700">mais</strong> le froid restait vif. »
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- B. Principale + Subordonnée -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Cas B • Dépendance</span>
+                                <h4 class="text-lg font-extrabold text-slate-900">Principale &amp; Subordonnée</h4>
+                            </div>
+                            <span class="bg-purple-50 text-purple-700 text-xs font-semibold px-2.5 py-1 rounded-full border border-purple-200">Hiérarchie</span>
+                        </div>
+                        <p class="text-sm text-slate-600">
+                            L'une dirige la phrase, l'autre en dépend grammaticalement et la complète grâce à un <strong>mot subordonnant</strong> (mot charnière).
+                        </p>
+
+                        <div class="space-y-3">
+                            <div class="bg-purple-50/60 border border-purple-200/80 rounded-xl p-4">
+                                <div class="font-bold text-purple-900 text-sm mb-1">1. La Proposition Principale</div>
+                                <p class="text-xs text-slate-600 mb-2">C'est le « noyau » qui dirige : elle pourrait avoir du sens seule, mais elle est complétée par la subordonnée.</p>
+                                <p class="text-sm bg-white p-2.5 rounded-lg border border-purple-100">
+                                    « <strong class="text-purple-700">[Le joueur a été expulsé]</strong> parce qu'il avait contesté la décision. »
+                                </p>
+                            </div>
+
+                            <div class="bg-amber-50/60 border border-amber-200/80 rounded-xl p-4">
+                                <div class="font-bold text-amber-900 text-sm mb-1">2. La Proposition Subordonnée</div>
+                                <p class="text-xs text-slate-600 mb-2">Elle dépend de la principale, n'a pas de sens seule, et commence par un <strong>mot subordonnant</strong> (sauf infinitive et participiale).</p>
+                                <p class="text-sm bg-white p-2.5 rounded-lg border border-amber-100">
+                                    « Le joueur a été expulsé <strong class="text-amber-700">[parce qu'il avait contesté la décision]</strong>. »
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PARTIE III : LES 6 PROPOSITIONS SUBORDONNÉES -->
+            <div id="sec-3" class="scroll-mt-24 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 font-extrabold flex items-center justify-center">III</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Les 6 familles de propositions subordonnées</h3>
+                    </div>
+                    <span class="text-xs font-medium text-slate-500 bg-slate-200/70 px-3 py-1 rounded-full self-start sm:self-auto">
+                        4 avec mot subordonnant • 2 sans mot subordonnant
+                    </span>
+                </div>
+
+                <!-- 1. SUBORDONNÉE RELATIVE -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-extrabold">1</span>
+                            <h4 class="text-lg font-extrabold text-slate-900">La subordonnée relative</h4>
+                        </div>
+                        <span class="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">Complète un NOM (antécédent)</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div class="space-y-2.5">
+                            <p class="text-slate-700 leading-relaxed">
+                                • Introduite par un <strong>pronom relatif</strong>.<br>
+                                • Elle complète toujours un nom ou pronom placé juste avant, appelé <strong>l'antécédent</strong>.<br>
+                                • <strong>Sa fonction :</strong> Complément de l'antécédent (expansion du nom).
+                            </p>
+                            <div class="bg-blue-50/70 border-l-4 border-blue-500 p-3 rounded-r-xl space-y-1">
+                                <p>« J'écoute ce <u>disque</u> <strong class="text-blue-700">[qui me plaît]</strong>. »</p>
+                                <p>« Les <u>félicitations</u> <strong class="text-blue-700">[que la classe a reçues]</strong> étaient méritées. »</p>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900">
+                                <strong>💡 Astuce brevet/bac :</strong> Ne confonds pas la fonction de la <em>proposition</em> (complément de l'antécédent) et celle du <em>pronom relatif</em> à l'intérieur de la subordonnée (sujet, COD, COI, CC, complément du nom). Remplace le pronom par l'antécédent pour trouver sa fonction !
+                            </div>
+                        </div>
+
+                        <!-- Tableau des pronoms relatifs -->
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Tableau des pronoms relatifs</div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-xs text-left border-collapse">
+                                    <thead>
+                                        <tr class="border-b border-slate-300 text-slate-700">
+                                            <th class="py-1.5 pr-2">Formes simples</th>
+                                            <th class="py-1.5 px-2">Composées (Sing.)</th>
+                                            <th class="py-1.5 pl-2">Composées (Plur.)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-200 text-slate-600 font-medium">
+                                        <tr>
+                                            <td class="py-1.5 pr-2 font-bold text-blue-700">qui, que (qu')</td>
+                                            <td class="py-1.5 px-2">lequel, laquelle</td>
+                                            <td class="py-1.5 pl-2">lesquels, lesquelles</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-1.5 pr-2 font-bold text-blue-700">quoi, dont, où</td>
+                                            <td class="py-1.5 px-2">duquel, de laquelle</td>
+                                            <td class="py-1.5 pl-2">desquels, desquelles</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-1.5 pr-2 text-slate-400">—</td>
+                                            <td class="py-1.5 px-2">auquel, à laquelle</td>
+                                            <td class="py-1.5 pl-2">auxquels, auxquelles</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2 & 3 : COMPLÉTIVE ET INTERROGATIVE INDIRECTE -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- 2. Complétive -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-extrabold">2</span>
+                                <h4 class="text-lg font-extrabold text-slate-900">La subordonnée complétive</h4>
+                            </div>
+                            <span class="text-xs font-bold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-full">Complète un VERBE</span>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Introduite par la conjonction <strong>« que »</strong> (qui n'a aucune fonction) après un verbe de <em>déclaration, perception, pensée, sentiment ou volonté</em>.
+                        </p>
+                        <ul class="text-xs text-slate-600 space-y-1.5 bg-slate-50 p-3 rounded-xl">
+                            <li>• <strong>COD (le plus fréquent) :</strong> Je crois <strong class="text-rose-700">[que tu t'es trompé]</strong>.</li>
+                            <li>• <strong>Sujet :</strong> <strong class="text-rose-700">[Que les spectateurs applaudissent]</strong> est rassurant.</li>
+                            <li>• <strong>Attribut du sujet :</strong> Le plus important est <strong class="text-rose-700">[qu'ils arrivent vite]</strong>.</li>
+                            <li>• <strong>Complément du nom / adj. :</strong> Je suis content <strong class="text-rose-700">[que tu sois là]</strong>.</li>
+                        </ul>
+                        <div class="text-xs text-rose-800 bg-rose-50/80 p-2.5 rounded-lg">
+                            <strong>Astuce :</strong> On peut la remplacer par « cela / quelque chose » (<em>Je crois <strong>cela</strong></em>).
+                        </div>
+                    </div>
+
+                    <!-- 3. Interrogative indirecte -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-amber-600 text-white text-xs font-extrabold">3</span>
+                                <h4 class="text-lg font-extrabold text-slate-900">L'interrogative indirecte</h4>
+                            </div>
+                            <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full">Toujours COD</span>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Elle pose une question de manière indirecte (sans point d'interrogation) après un verbe comme <em>demander, ignorer, savoir, comprendre...</em>
+                        </p>
+                        <div class="text-xs text-slate-600 space-y-1.5 bg-slate-50 p-3 rounded-xl">
+                            <p>• <strong>Mots interrogatifs :</strong> <em>si, qui, ce que, comment, pourquoi, quel, où, combien...</em></p>
+                            <p>• « Dis-moi <strong class="text-amber-700">[s'il est heureux]</strong>. »</p>
+                            <p>• « J'ignore <strong class="text-amber-700">[qui il a rencontré]</strong>. »</p>
+                            <p>• « Personne ne comprend <strong class="text-amber-700">[comment elle a pu savoir]</strong>. »</p>
+                        </div>
+                        <div class="text-xs text-amber-900 bg-amber-50/80 p-2.5 rounded-lg">
+                            <strong>Astuce :</strong> Transforme-la en question directe : <em>« Est-il heureux ? Qui a-t-il rencontré ? »</em>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. SUBORDONNÉE CIRCONSTANCIELLE -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">4</span>
+                            <h4 class="text-lg font-extrabold text-slate-900">La subordonnée circonstancielle</h4>
+                        </div>
+                        <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">Complément circonstanciel (déplaçable / supprimable)</span>
+                    </div>
+                    <p class="text-sm text-slate-600">
+                        Introduite par une conjonction ou locution conjonctive de subordination, elle précise les <strong>circonstances</strong> de l'action principale. Voici les <strong>8 nuances</strong> à connaître :
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                        <div class="p-3.5 rounded-xl bg-emerald-50/50 border border-emerald-200/70">
+                            <div class="font-extrabold text-emerald-900 text-sm mb-1">⏱️ Temps</div>
+                            <p class="text-slate-500 mb-1.5"><em>quand, lorsque, avant que, après que, pendant que, dès que...</em></p>
+                            <p class="text-slate-800">« Prépare-toi <strong>avant qu'il n'arrive</strong> ! »</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-emerald-50/50 border border-emerald-200/70">
+                            <div class="font-extrabold text-emerald-900 text-sm mb-1">💡 Cause</div>
+                            <p class="text-slate-500 mb-1.5"><em>parce que, puisque, comme, étant donné que...</em></p>
+                            <p class="text-slate-800">« Il est parti <strong>parce qu'il s'ennuyait</strong>. »</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-emerald-50/50 border border-emerald-200/70">
+                            <div class="font-extrabold text-emerald-900 text-sm mb-1">🎯 But (effet souhaité)</div>
+                            <p class="text-slate-500 mb-1.5"><em>pour que, afin que, de manière que, de peur que (+ subjonctif)</em></p>
+                            <p class="text-slate-800">« Nous travaillons <strong>afin que nos résultats s'améliorent</strong>. »</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-emerald-50/50 border border-emerald-200/70">
+                            <div class="font-extrabold text-emerald-900 text-sm mb-1">💥 Conséquence (effet réel)</div>
+                            <p class="text-slate-500 mb-1.5"><em>si bien que, de sorte que, tellement... que, au point que</em></p>
+                            <p class="text-slate-800">« Il a tant lu <strong>qu'il s'est fatigué la vue</strong>. »</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-teal-50/50 border border-teal-200/70">
+                            <div class="font-extrabold text-teal-900 text-sm mb-1">🤔 Condition / Hypothèse</div>
+                            <p class="text-slate-500 mb-1.5"><em>si, à condition que, à moins que, pourvu que...</em></p>
+                            <p class="text-slate-800">« <strong>S'il faisait beau</strong>, je sortirais. »</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-teal-50/50 border border-teal-200/70">
+                            <div class="font-extrabold text-teal-900 text-sm mb-1">🛡️ Concession</div>
+                            <p class="text-slate-500 mb-1.5"><em>bien que, quoique, même si, tout... que...</em></p>
+                            <p class="text-slate-800">« <strong>Bien qu'il ait reconnu ses qualités</strong>, il n'a pas aimé. »</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-teal-50/50 border border-teal-200/70">
+                            <div class="font-extrabold text-teal-900 text-sm mb-1">⚡ Opposition</div>
+                            <p class="text-slate-500 mb-1.5"><em>tandis que, alors que...</em> (deux faits opposés)</p>
+                            <p class="text-slate-800">« Il joue, <strong>tandis que tu lis</strong>. »</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-teal-50/50 border border-teal-200/70">
+                            <div class="font-extrabold text-teal-900 text-sm mb-1">⚖️ Comparaison</div>
+                            <p class="text-slate-500 mb-1.5"><em>ainsi que, comme, de même que, plus... que...</em></p>
+                            <p class="text-slate-800">« Ils jouent <strong>ainsi que s'ébattent des dauphins</strong>. »</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 & 6 : INFINITIVE ET PARTICIPIALE (SANS MOT SUBORDONNANT) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- 5. Infinitive -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-violet-600 text-white text-xs font-extrabold">5</span>
+                                <h4 class="text-lg font-extrabold text-slate-900">La subordonnée infinitive</h4>
+                            </div>
+                            <span class="text-xs font-bold text-violet-700 bg-violet-50 px-2.5 py-1 rounded-full">Sans mot subordonnant</span>
+                        </div>
+                        <ul class="text-sm text-slate-700 space-y-1.5">
+                            <li>• <strong>Aucun mot subordonnant</strong>.</li>
+                            <li>• Noyau : un <strong>verbe à l'infinitif</strong> qui possède <strong>son propre sujet</strong> (différent de celui de la principale).</li>
+                            <li>• Placée après un <strong>verbe de perception</strong> (<em>voir, entendre, sentir, écouter, regarder...</em>).</li>
+                            <li>• <strong>Fonction :</strong> COD du verbe principal.</li>
+                        </ul>
+                        <div class="bg-violet-50/70 border-l-4 border-violet-500 p-3 rounded-r-xl text-sm">
+                            « J'entends <strong class="text-violet-800">[siffler le train]</strong>. »<br>
+                            <span class="text-xs text-slate-600">→ <em>le train</em> est le sujet propre de <em>siffler</em>.</span>
+                        </div>
+                    </div>
+
+                    <!-- 6. Participiale -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-fuchsia-600 text-white text-xs font-extrabold">6</span>
+                                <h4 class="text-lg font-extrabold text-slate-900">La subordonnée participiale</h4>
+                            </div>
+                            <span class="text-xs font-bold text-fuchsia-700 bg-fuchsia-50 px-2.5 py-1 rounded-full">Sans mot subordonnant</span>
+                        </div>
+                        <ul class="text-sm text-slate-700 space-y-1.5">
+                            <li>• <strong>Aucun mot subordonnant</strong> (souvent séparée par une virgule).</li>
+                            <li>• Noyau : un <strong>participe présent ou passé</strong> avec <strong>son propre sujet</strong> (qui n'a aucune fonction ailleurs).</li>
+                            <li>• <strong>Fonction :</strong> Complément circonstanciel (temps, cause, condition).</li>
+                        </ul>
+                        <div class="bg-fuchsia-50/70 border-l-4 border-fuchsia-500 p-3 rounded-r-xl text-sm space-y-1">
+                            <p>« <strong class="text-fuchsia-800">[Les parts ayant été faites]</strong>, le lion parla. » <span class="text-xs text-slate-500">(Temps)</span></p>
+                            <p>« <strong class="text-fuchsia-800">[La pluie ne cessant pas]</strong>, ils restèrent. » <span class="text-xs text-slate-500">(Cause)</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ONGLET 2 : EXERCICES INTERACTIFS                          -->
+        <!-- ========================================================= -->
+        <section id="view-exercices" class="hidden space-y-6 fade-in">
+
+            <!-- Barre de statut & filtres -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-4">
+                <div class="w-full lg:w-auto flex-1 flex items-center justify-center lg:justify-start">
+                    <div class="bg-indigo-50 border border-indigo-200/80 px-4 py-2 rounded-xl flex items-center gap-2.5">
+                        <span class="text-lg">🎯</span>
+                        <span id="score-label" class="text-sm sm:text-base font-extrabold text-indigo-700">Score : 0 / 0</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-end">
+                    <!-- Menu déroulant Multi-Select des types de propositions -->
+                    <div class="relative" id="multiselect-wrapper">
+                        <button type="button" id="multiselect-toggle-btn" onclick="toggleMultiselectMenu()"
+                            class="text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 flex items-center gap-2 transition">
+                            <span>🎛️</span>
+                            <span id="multiselect-summary">Tous les types (100)</span>
+                            <span class="text-[10px] text-slate-500">▼</span>
+                        </button>
+
+                        <div id="multiselect-dropdown"
+                            class="hidden absolute right-0 sm:right-auto lg:right-0 mt-2 w-80 sm:w-96 bg-white border border-slate-200 rounded-2xl shadow-2xl z-40 p-3 space-y-2.5">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Types de propositions</span>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="selectAllTypes()"
+                                        class="text-xs font-bold text-indigo-600 hover:bg-indigo-50 px-2 py-1 rounded-lg transition">
+                                        Tout cocher
+                                    </button>
+                                    <button type="button" onclick="deselectAllTypes()"
+                                        class="text-xs font-bold text-slate-500 hover:bg-slate-100 px-2 py-1 rounded-lg transition">
+                                        Tout décocher
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="multiselect-options" class="max-h-72 overflow-y-auto custom-scrollbar divide-y divide-slate-100 pr-1">
+                                <!-- Cases à cocher générées par JS -->
+                            </div>
+
+                            <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
+                                <span id="multiselect-count-info" class="text-xs font-semibold text-slate-500">100 phrases sélectionnées</span>
+                                <button type="button" onclick="applyMultiselectFilter()"
+                                    class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+                                    Appliquer
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="shuffleAndRestart()" title="Mélanger et recommencer"
+                        class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 transition text-xs sm:text-sm font-bold flex items-center gap-1.5">
+                        <span>🎲</span> Mélanger
+                    </button>
+                </div>
+            </div>
+
+            <!-- CARTE DE QUESTION ACTIVE -->
+            <div id="quiz-card" class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-md space-y-6">
+                
+                <!-- En-tête de la question -->
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span id="selection-mode-badge" class="hidden text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-800 animate-pulse">
+                            🎯 Mode sélection actif : clique sur les mots !
+                        </span>
+                    </div>
+                    <span id="question-source" class="text-xs font-medium text-slate-400">
+                        Source : Cours &amp; Exercices 2nde
+                    </span>
+                </div>
+
+                <!-- Consigne + Phrase interactive -->
+                <div class="space-y-3">
+                    <p id="instruction-text" class="text-sm font-medium text-slate-500">
+                        Analyse la proposition <span class="bg-yellow-200 text-slate-900 font-semibold px-1.5 py-0.5 rounded">surlignée en jaune</span> (Nature, Fonction et mot(s) dont elle dépend) :
+                    </p>
+                    <div id="sentence-display" class="text-lg sm:text-2xl font-medium text-slate-900 leading-relaxed bg-slate-50 p-5 sm:p-6 rounded-2xl border border-slate-200/80 select-none">
+                        <!-- Injecté par JS avec mots cliquables -->
+                    </div>
+                </div>
+
+                <!-- DOUBLE CHAMP SUR DEUX LIGNES DISTINCTES (NATURE PUIS FONCTION) -->
+                <div class="flex flex-col space-y-5">
+                    
+                    <!-- LIGNE 1 : NATURE -->
+                    <div class="space-y-2 relative" id="nature-wrapper">
+                        <div class="flex items-center justify-between gap-2">
+                            <label for="nature-input" class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                                1. Nature de la proposition
+                            </label>
+                            <button type="button" id="toggle-ac-nature" onclick="toggleAutocompleteMode()" title="Cliquer pour activer ou désactiver l'autocomplétion"
+                                class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 hover:bg-indigo-200 transition flex items-center gap-1.5 cursor-pointer">
+                                <span class="w-2 h-2 rounded-full bg-indigo-600" id="ac-dot-nature"></span>
+                                <span id="ac-label-nature">Autocomplétion : ON</span>
+                            </button>
+                        </div>
+                        
+                        <div class="relative flex items-center">
+                            <input type="text" id="nature-input" autocomplete="off" spellcheck="false"
+                                placeholder="Ex: relative, complétive, circonstancielle..."
+                                class="w-full text-sm sm:text-base font-medium bg-white border-2 border-slate-300 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-500/15 rounded-xl pl-3.5 pr-16 py-3 text-slate-900 placeholder:text-slate-400 transition outline-none" />
+                            
+                            <div class="absolute right-2 flex items-center gap-0.5">
+                                <button type="button" id="clear-nature-btn" onclick="clearField('nature')" title="Effacer"
+                                    class="hidden p-1.5 text-slate-400 hover:text-slate-600 rounded-lg text-xs">
+                                    ✕
+                                </button>
+                                <button type="button" id="dropdown-arrow-nature" onclick="toggleDropdown('nature')" title="Afficher toutes les natures"
+                                    class="p-1.5 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition text-xs">
+                                    ▼
+                                </button>
+                            </div>
+                        </div>
+
+                        <ul id="nature-list" role="listbox"
+                            class="hidden absolute z-30 left-0 right-0 mt-1 max-h-60 overflow-y-auto custom-scrollbar bg-white border border-slate-200 rounded-xl shadow-xl divide-y divide-slate-100">
+                        </ul>
+                    </div>
+
+                    <!-- LIGNE 2 : FONCTION -->
+                    <div class="space-y-2 relative" id="function-wrapper">
+                        <div class="flex items-center justify-between gap-2">
+                            <label for="function-input" class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                                2. Fonction de la proposition
+                            </label>
+                            <button type="button" id="toggle-ac-function" onclick="toggleAutocompleteMode()" title="Cliquer pour activer ou désactiver l'autocomplétion"
+                                class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 hover:bg-indigo-200 transition flex items-center gap-1.5 cursor-pointer">
+                                <span class="w-2 h-2 rounded-full bg-indigo-600" id="ac-dot-function"></span>
+                                <span id="ac-label-function">Autocomplétion : ON</span>
+                            </button>
+                        </div>
+                        
+                        <div class="relative flex items-center">
+                            <input type="text" id="function-input" autocomplete="off" spellcheck="false"
+                                placeholder="Ex: COD, complément de l'antécédent, aucune..."
+                                class="w-full text-sm sm:text-base font-medium bg-white border-2 border-slate-300 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-500/15 rounded-xl pl-3.5 pr-16 py-3 text-slate-900 placeholder:text-slate-400 transition outline-none" />
+                            
+                            <div class="absolute right-2 flex items-center gap-0.5">
+                                <button type="button" id="clear-function-btn" onclick="clearField('function')" title="Effacer"
+                                    class="hidden p-1.5 text-slate-400 hover:text-slate-600 rounded-lg text-xs">
+                                    ✕
+                                </button>
+                                <button type="button" id="dropdown-arrow-function" onclick="toggleDropdown('function')" title="Afficher toutes les fonctions"
+                                    class="p-1.5 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition text-xs">
+                                    ▼
+                                </button>
+                            </div>
+                        </div>
+
+                        <ul id="function-list" role="listbox"
+                            class="hidden absolute z-30 left-0 right-0 mt-1 max-h-60 overflow-y-auto custom-scrollbar bg-white border border-slate-200 rounded-xl shadow-xl divide-y divide-slate-100">
+                        </ul>
+                    </div>
+
+                </div>
+
+                <!-- ÉTAPE 3 : SÉLECTION DU OU DES MOTS CIBLES ("CHOISIR LE MOT") -->
+                <div id="target-word-panel" class="rounded-2xl p-4 sm:p-5 bg-slate-50 border border-slate-200 space-y-3 transition-all">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-0.5">
+                            <div class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-2">
+                                <span>3. Préciser le mot ou groupe de mots dont elle dépend</span>
+                            </div>
+                            <p id="target-helper-text" class="text-xs text-slate-500">
+                                Ex : le verbe dont elle est COD/COI/CC, le nom antécédent, le sujet dont elle est attribut…
+                            </p>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" id="pick-word-btn" onclick="toggleWordSelectionMode()"
+                                class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition flex items-center gap-2">
+                                <span>🎯</span> <span id="pick-word-btn-label">Choisir le mot</span>
+                            </button>
+                            <button type="button" id="clear-words-btn" onclick="clearSelectedWords()"
+                                class="hidden px-3 py-2.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 transition">
+                                Effacer
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Affichage en direct des mots cliqués -->
+                    <div id="selected-words-container" class="flex flex-wrap items-center gap-2 min-h-[32px] pt-1">
+                        <span class="text-xs italic text-slate-400">Aucun mot sélectionné pour l'instant (si la proposition est indépendante ou principale, laisse vide).</span>
+                    </div>
+                </div>
+
+                <!-- Boutons d'action -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
+                    <button type="button" onclick="toggleHint()" id="hint-btn"
+                        class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition flex items-center justify-center gap-2">
+                        <span>💡</span> Besoin d'un indice ?
+                    </button>
+
+                    <div class="flex items-center gap-3">
+                        <button type="button" id="submit-btn" onclick="checkAnswer()"
+                            class="flex-1 sm:flex-initial px-6 py-3 rounded-xl text-sm sm:text-base font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-200 transition">
+                            Valider ma réponse
+                        </button>
+                        <button type="button" id="next-btn" onclick="nextQuestion()"
+                            class="hidden flex-1 sm:flex-initial px-6 py-3 rounded-xl text-sm sm:text-base font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-md transition">
+                            Question suivante →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Zone d'indice (cachée par défaut) -->
+                <div id="hint-box" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-900 fade-in">
+                </div>
+
+                <!-- Zone de feedback après validation -->
+                <div id="feedback-box" class="hidden rounded-2xl p-5 border-2 fade-in">
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white py-4 mt-12 text-center text-xs text-slate-400">
+        Application de révision grammaticale • Programme de Français Seconde (100 exercices)
+    </footer>
+
+    <!-- LOGIQUE JAVASCRIPT -->
+    <script>
+        // =========================================================================
+        // 1. RÉFÉRENTIEL DES NATURES ET FONCTIONS (AUTOCOMPLÉTION)
+        // =========================================================================
+        const NATURES = [
+            { label: "Proposition indépendante juxtaposée", group: "Indépendante", keywords: "independante juxtaposee virgule point virgule deux points" },
+            { label: "Proposition indépendante coordonnée", group: "Indépendante", keywords: "independante coordonnee mais ou et donc or ni car conjonction" },
+            { label: "Proposition principale", group: "Principale", keywords: "principale noyau dirige" },
+            { label: "Proposition subordonnée relative", group: "Subordonnée", keywords: "relative pronom relatif qui que quoi dont ou lequel antecedent" },
+            { label: "Proposition subordonnée complétive", group: "Subordonnée", keywords: "completive conjonctive pure que verbe declaration pensee" },
+            { label: "Proposition subordonnée interrogative indirecte", group: "Subordonnée", keywords: "interrogative indirecte question si pourquoi comment quel ou" },
+            { label: "Proposition subordonnée infinitive", group: "Subordonnée", keywords: "infinitive infinitif perception voir entendre sentir" },
+            { label: "Proposition subordonnée participiale", group: "Subordonnée", keywords: "participiale participe present passe sujet propre" },
+            { label: "Proposition subordonnée circonstancielle de temps", group: "Circonstancielle", keywords: "circonstancielle temps quand lorsque avant que apres que pendant que des que" },
+            { label: "Proposition subordonnée circonstancielle de cause", group: "Circonstancielle", keywords: "circonstancielle cause parce que puisque comme etant donne que" },
+            { label: "Proposition subordonnée circonstancielle de conséquence", group: "Circonstancielle", keywords: "circonstancielle consequence si bien que de sorte que tellement que au point que" },
+            { label: "Proposition subordonnée circonstancielle de but", group: "Circonstancielle", keywords: "circonstancielle but pour que afin que de maniere que de peur que" },
+            { label: "Proposition subordonnée circonstancielle d'hypothèse (condition)", group: "Circonstancielle", keywords: "circonstancielle hypothese condition si a condition que a moins que pourvu que" },
+            { label: "Proposition subordonnée circonstancielle de concession", group: "Circonstancielle", keywords: "circonstancielle concession bien que quoique meme si tout que" },
+            { label: "Proposition subordonnée circonstancielle d'opposition", group: "Circonstancielle", keywords: "circonstancielle opposition tandis que alors que" },
+            { label: "Proposition subordonnée circonstancielle de comparaison", group: "Circonstancielle", keywords: "circonstancielle comparaison ainsi que comme de meme que plus que" }
+        ];
+
+        const FUNCTIONS = [
+            { label: "Aucune fonction (proposition indépendante)", group: "Autonome", keywords: "aucune independante autonome" },
+            { label: "Aucune fonction (proposition principale)", group: "Principale", keywords: "aucune principale dirige" },
+            { label: "Complément de l'antécédent", group: "Relative", keywords: "complement antecedent nom pronom expansion" },
+            { label: "Complément d'objet direct (COD)", group: "Objet", keywords: "cod complement objet direct" },
+            { label: "Complément d'objet indirect (COI)", group: "Objet", keywords: "coi complement objet indirect" },
+            { label: "Sujet du verbe", group: "Sujet", keywords: "sujet verbe" },
+            { label: "Attribut du sujet", group: "Attribut", keywords: "attribut sujet etre sembler" },
+            { label: "Complément du nom", group: "Expansion", keywords: "complement nom" },
+            { label: "Complément de l'adjectif", group: "Expansion", keywords: "complement adjectif" },
+            { label: "Complément circonstanciel de temps", group: "Circonstanciel", keywords: "cc circonstanciel temps" },
+            { label: "Complément circonstanciel de cause", group: "Circonstanciel", keywords: "cc circonstanciel cause" },
+            { label: "Complément circonstanciel de conséquence", group: "Circonstanciel", keywords: "cc circonstanciel consequence" },
+            { label: "Complément circonstanciel de but", group: "Circonstanciel", keywords: "cc circonstanciel but" },
+            { label: "Complément circonstanciel d'hypothèse (condition)", group: "Circonstanciel", keywords: "cc circonstanciel hypothese condition" },
+            { label: "Complément circonstanciel de concession", group: "Circonstanciel", keywords: "cc circonstanciel concession" },
+            { label: "Complément circonstanciel d'opposition", group: "Circonstanciel", keywords: "cc circonstanciel opposition" },
+            { label: "Complément circonstanciel de comparaison", group: "Circonstanciel", keywords: "cc circonstanciel comparaison" }
+        ];
+
+        // =========================================================================
+        // 2. BANQUE DE 100 EXERCICES COMPLETS (COURS & PDF 2NDE)
+        // =========================================================================
+        const ALL_QUESTIONS = [
+            // --- INDÉPENDANTES JUXTAPOSÉES (1-8) ---
+            { before: "Il traversa la forêt, ", target: "escalada la montagne", after: " : c'était un véritable athlète.", nature: "Proposition indépendante juxtaposée", func: "Aucune fonction (proposition indépendante)", targetWords: [], targetDisplay: "Aucun mot (proposition autonome)", hint: "Elle est séparée des autres par une virgule et deux-points.", explanation: "Les propositions sont posées côte à côte avec une ponctuation faible (, et :). Chacune a un sens autonome.", source: "Cours 2nde • II.A.a" },
+            { before: "Tous se comprenaient, s'entendaient, ", target: "ils parlaient une même et unique langue", after: ".", nature: "Proposition indépendante juxtaposée", func: "Aucune fonction (proposition indépendante)", targetWords: [], targetDisplay: "Aucun mot (proposition autonome)", hint: "Regarde le signe de ponctuation juste avant cette proposition.", explanation: "Reliée par une simple virgule sans mot subordonnant ni conjonction de coordination : c'est une indépendante juxtaposée.", source: "PDF Ex. 1" },
+            { before: "Ensemble, ils découvrirent une vallée paradisiaque : ", target: "elle était bordée par la mer", after: ", la végétation y poussait abondante.", nature: "Proposition indépendante juxtaposée", func: "Aucune fonction (proposition indépendante)", targetWords: [], targetDisplay: "Aucun mot (proposition autonome)", hint: "Les deux-points introduisent une explication autonome.", explanation: "Les deux-points (:) relient par juxtaposition des propositions indépendantes.", source: "PDF Ex. 1" },
+            { before: "La ville fut construite ; ", target: "les hommes n'oublièrent rien", after: ".", nature: "Proposition indépendante juxtaposée", func: "Aucune fonction (proposition indépendante)", targetWords: [], targetDisplay: "Aucun mot (proposition autonome)", hint: "Le point-virgule est une ponctuation faible.", explanation: "Le point-virgule sépare deux propositions indépendantes juxtaposées.", source: "PDF Ex. 1" },
+            { before: "", target: "Le rideau se lève", after: ", les spectateurs retiennent leur souffle.", nature: "Proposition indépendante juxtaposée", func: "Aucune fonction (proposition indépendante)", targetWords: [], targetDisplay: "Aucun mot (proposition autonome)", hint: "Cette première proposition pourrait former une phrase seule.", explanation: "Juxtaposée à la seconde par une virgule, elle a un sens complet toute seule.", source: "Entraînement 2nde" },
+            { before: "L'orage éclata soudain : ", target: "les rues se vidèrent en quelques secondes", after: ".", nature: "Proposition indépendante juxtaposée", func: "Aucune fonction (proposition indépendante)", targetWords: [], targetDisplay: "Aucun mot (proposition autonome)", hint: "Aucun mot subordonnant n'est présent après les deux-points.", explanation: "Indépendante juxtaposée grâce aux deux-points.", source: "Entraînement 2nde" },
+            { before: "Il ouvrit la lettre, ", target: "parcourut les premières lignes", after: ", pâlit aussitôt.", nature: "Proposition indépendante juxtaposée", func: "Aucune fonction (proposition indépendante)", targetWords: [], targetDisplay: "Aucun mot (proposition autonome)", hint: "Trois actions successives séparées par des virgules.", explanation: "Proposition indépendante juxtaposée aux deux autres par des virgules.", source: "Entraînement 2nde" },
+            { before: "La nuit tombait vite ; ", target: "le phare s'alluma à l'horizon", after: ".", nature: "Proposition indépendante juxtaposée", func: "Aucune fonction (proposition indépendante)", targetWords: [], targetDisplay: "Aucun mot (proposition autonome)", hint: "Séparée par un point-virgule.", explanation: "Proposition indépendante juxtaposée par un point-virgule.", source: "Entraînement 2nde" },
+
+            // --- INDÉPENDANTES COORDONNÉES (9-16) ---
+            { before: "Le soleil brillait ", target: "mais le froid restait vif", after: ".", nature: "Proposition indépendante coordonnée", func: "Aucune fonction (proposition indépendante)", targetWords: [], targetDisplay: "Aucun mot (proposition autonome)", hint: "Repère le mot « mais » (mais, ou, et, donc, or, ni, car).", explanation: "« Mais » est une conjonction de coordination qui relie deux propositions indépendantes.", source: "Cours 2nde • II.A.b" },
+            { before: "Je te faisais confiance, ", target: "mais tu m'as vraiment déçu", after: ".", nature: "Proposition indépendante coordonnée", func: "Aucune fonction (proposition indépendante)", targetWords: [], targetDisplay: "Aucun mot (proposition autonome)", hint: "Introduite par la conjonction de coordination « mais ».", explanation: "Proposition indépendante coordonnée à la première par « mais ».", source: "PDF Ex. 2" },
+            { before: "Il avait oublié ses clés ", target: "donc il dut attendre devant la porte", after: ".", nature: "Proposition indépendante coordonnée", func: "Aucune fonction (proposition indépendante)", targetWords: [], targetDisplay: "Aucun mot (proposition autonome)", hint: "« Donc » fait partie des 7 conjonctions de coordination.", explanation: "Introduite par « donc », c'est une indépendante coordonnée.", source: "Entraînement 2nde" },
+            { before: "Nous partirons tôt ", target: "car la route sera longue", after: ".", nature: "Proposition indépendante coordonnée", func: "Aucune fonction (proposition indépendante)", targetWords: [], targetDisplay: "Aucun mot (proposition autonome)", hint: "Attention : « car » est une conjonction de coordination, pas de subordination !", explanation: "« Car » introduit une proposition indépendante coordonnée (à ne pas confondre avec « parce que »).", source: "Entraînement 2nde" },
+            { before: "Tu peux rester ici ", target: "ou tu peux nous accompagner au musée", after: ".", nature: "Proposition indépendante coordonnée", func: "Aucune fonction (proposition indépendante)", targetWords: [], targetDisplay: "Aucun mot (proposition autonome)", hint: "Introduite par « ou ».", explanation: "« Ou » relie deux propositions indépendantes de même niveau.", source: "Entraînement 2nde" },
+            { before: "Le témoin affirmait avoir tout vu, ", target: "or il faisait nuit noire", after: ".", nature: "Proposition indépendante coordonnée", func: "Aucune fonction (proposition indépendante)", targetWords: [], targetDisplay: "Aucun mot (proposition autonome)", hint: "« Or » est une conjonction de coordination.", explanation: "Proposition indépendante coordonnée par « or ».", source: "Entraînement 2nde" },
+            { before: "Les randonneurs accélérèrent le pas ", target: "et ils atteignirent le refuge avant l'averse", after: ".", nature: "Proposition indépendante coordonnée", func: "Aucune fonction (proposition indépendante)", targetWords: [], targetDisplay: "Aucun mot (proposition autonome)", hint: "Reliée par « et ».", explanation: "Conjonction de coordination « et » entre deux indépendantes.", source: "Entraînement 2nde" },
+            { before: "Il ne répondait pas au téléphone, ", target: "pourtant il était bien chez lui", after: ".", nature: "Proposition indépendante coordonnée", func: "Aucune fonction (proposition indépendante)", targetWords: [], targetDisplay: "Aucun mot (proposition autonome)", hint: "« Pourtant » est un adverbe de liaison qui coordonne deux indépendantes.", explanation: "Reliée par l'adverbe de coordination « pourtant » : proposition indépendante coordonnée.", source: "Entraînement 2nde" },
+
+            // --- PROPOSITIONS PRINCIPALES (17-22) ---
+            { before: "", target: "Le joueur a été expulsé", after: " parce qu'il avait contesté la décision de l'arbitre.", nature: "Proposition principale", func: "Aucune fonction (proposition principale)", targetWords: [], targetDisplay: "Aucun mot (elle dirige la phrase)", hint: "C'est le noyau de la phrase qui dirige la subordonnée de cause.", explanation: "Elle pourrait avoir du sens seule et commande la subordonnée « parce qu'il avait contesté... ».", source: "Cours 2nde • II.B.a" },
+            { before: "", target: "Il finit par interroger le vieux paysan", after: " qui passait.", nature: "Proposition principale", func: "Aucune fonction (proposition principale)", targetWords: [], targetDisplay: "Aucun mot (elle dirige la phrase)", hint: "Elle contient le nom « paysan » complété par la relative.", explanation: "C'est la proposition principale dont dépend la subordonnée relative « qui passait ».", source: "Cours 2nde • I.C" },
+            { before: "Dès que tu auras fini tes devoirs, ", target: "tu m'accompagneras à la piscine", after: ".", nature: "Proposition principale", func: "Aucune fonction (proposition principale)", targetWords: [], targetDisplay: "Aucun mot (elle dirige la phrase)", hint: "La subordonnée de temps est placée en tête de phrase.", explanation: "Elle dirige l'action principale et reçoit le complément circonstanciel de temps.", source: "PDF Ex. 2" },
+            { before: "Bien qu'il ait reconnu ses qualités, ", target: "il n'a pas apprécié ce spectacle", after: ".", nature: "Proposition principale", func: "Aucune fonction (proposition principale)", targetWords: [], targetDisplay: "Aucun mot (elle dirige la phrase)", hint: "Elle n'est introduite par aucun mot subordonnant.", explanation: "Proposition principale complétée par la subordonnée concessive en tête de phrase.", source: "Cours 2nde • III.d.5" },
+            { before: "", target: "Nous allons bâtir une ville", after: " dans laquelle nous vivrons bien tous ensemble.", nature: "Proposition principale", func: "Aucune fonction (proposition principale)", targetWords: [], targetDisplay: "Aucun mot (elle dirige la phrase)", hint: "Elle contient l'antécédent « ville ».", explanation: "Proposition principale dont dépend la relative « dans laquelle nous vivrons... ».", source: "PDF Ex. 1" },
+            { before: "S'il faisait beau, ", target: "je sortirais", after: ".", nature: "Proposition principale", func: "Aucune fonction (proposition principale)", targetWords: [], targetDisplay: "Aucun mot (elle dirige la phrase)", hint: "La proposition au conditionnel est le noyau de la phrase.", explanation: "Proposition principale complétée par la subordonnée d'hypothèse.", source: "Cours 2nde • III.d.7" },
+
+            // --- SUBORDONNÉES RELATIVES (23-34) ---
+            { before: "J'écoute ce disque ", target: "qui me plaît", after: ".", nature: "Proposition subordonnée relative", func: "Complément de l'antécédent", targetWords: ["disque"], targetDisplay: "disque", hint: "Introduite par le pronom relatif « qui », elle complète un nom.", explanation: "Subordonnée relative introduite par « qui », complément de l'antécédent « disque ».", source: "Cours 2nde • III.c" },
+            { before: "Les félicitations ", target: "que la classe a reçues", after: " étaient méritées.", nature: "Proposition subordonnée relative", func: "Complément de l'antécédent", targetWords: ["félicitations"], targetDisplay: "félicitations", hint: "« Que » remplace le nom placé juste avant lui.", explanation: "Relative introduite par le pronom relatif « que », complément de l'antécédent « félicitations ».", source: "Cours 2nde • III.c" },
+            { before: "La vipère est un serpent ", target: "dont la morsure peut être mortelle", after: ".", nature: "Proposition subordonnée relative", func: "Complément de l'antécédent", targetWords: ["serpent"], targetDisplay: "serpent", hint: "« Dont » est un pronom relatif.", explanation: "Subordonnée relative complément de l'antécédent « serpent ».", source: "Cours 2nde • III.c" },
+            { before: "Nous parvînmes à un refuge ", target: "où nous passâmes la nuit", after: ".", nature: "Proposition subordonnée relative", func: "Complément de l'antécédent", targetWords: ["refuge"], targetDisplay: "refuge", hint: "« Où » a un antécédent : un nom de lieu.", explanation: "Relative introduite par « où », complément de l'antécédent « refuge ».", source: "Cours 2nde • III.c" },
+            { before: "Le maire a reçu notre lettre, ", target: "à laquelle il a tout de suite répondu", after: ".", nature: "Proposition subordonnée relative", func: "Complément de l'antécédent", targetWords: ["lettre"], targetDisplay: "lettre", hint: "« À laquelle » est un pronom relatif composé.", explanation: "Relative complément de l'antécédent « lettre ».", source: "Cours 2nde • III.c" },
+            { before: "J'ai lu le livre ", target: "que tu m'as offert", after: ".", nature: "Proposition subordonnée relative", func: "Complément de l'antécédent", targetWords: ["livre"], targetDisplay: "livre", hint: "On peut remplacer « que » par « ce livre ».", explanation: "Subordonnée relative complément de l'antécédent « livre ».", source: "PDF Ex. 2" },
+            { before: "Les enfants ", target: "qui s'amusent dans la cour", after: " font un bruit assourdissant.", nature: "Proposition subordonnée relative", func: "Complément de l'antécédent", targetWords: ["enfants"], targetDisplay: "enfants", hint: "Cette proposition est enchâssée juste après le nom « enfants ».", explanation: "Subordonnée relative complément de l'antécédent « enfants ».", source: "PDF Ex. 2" },
+            { before: "Nous avons trouvé le territoire ", target: "qu'il nous faut", after: " !", nature: "Proposition subordonnée relative", func: "Complément de l'antécédent", targetWords: ["territoire"], targetDisplay: "territoire", hint: "Introduite par « qu' » après le nom « territoire ».", explanation: "Relative complément de l'antécédent « territoire ».", source: "PDF Ex. 1" },
+            { before: "Nous allons bâtir une ville ", target: "dans laquelle nous vivrons bien tous ensemble", after: ".", nature: "Proposition subordonnée relative", func: "Complément de l'antécédent", targetWords: ["ville"], targetDisplay: "ville", hint: "« Dans laquelle » reprend le nom « ville ».", explanation: "Subordonnée relative complément de l'antécédent « ville ».", source: "PDF Ex. 1" },
+            { before: "Cinq marins sont montés dans le bateau ", target: "qui s'éloigne du port", after: ".", nature: "Proposition subordonnée relative", func: "Complément de l'antécédent", targetWords: ["bateau"], targetDisplay: "bateau", hint: "Apporte une précision sur le nom « bateau ».", explanation: "Subordonnée relative complément de l'antécédent « bateau ».", source: "Cours 2nde • III.c" },
+            { before: "Le premier ", target: "qui donne la bonne réponse", after: " a gagné.", nature: "Proposition subordonnée relative", func: "Complément de l'antécédent", targetWords: ["premier"], targetDisplay: "premier", hint: "L'antécédent peut aussi être un pronom (« le premier »).", explanation: "Subordonnée relative complément de l'antécédent « premier ».", source: "Cours 2nde • III.c" },
+            { before: "Voici la maison ", target: "dont j'ai hérité", after: ".", nature: "Proposition subordonnée relative", func: "Complément de l'antécédent", targetWords: ["maison"], targetDisplay: "maison", hint: "« Dont » signifie ici « de cette maison ».", explanation: "Subordonnée relative complément de l'antécédent « maison ».", source: "PDF Ex. 3" },
+
+            // --- SUBORDONNÉES COMPLÉTIVES (35-44) ---
+            { before: "Je crois ", target: "que tu t'es trompé", after: ".", nature: "Proposition subordonnée complétive", func: "Complément d'objet direct (COD)", targetWords: ["crois"], targetDisplay: "crois", hint: "Introduite par « que » après un verbe de pensée : on peut dire « Je crois cela ».", explanation: "Subordonnée complétive introduite par la conjonction « que », COD du verbe « crois ».", source: "Cours 2nde • III.a" },
+            { before: "Ce promeneur demande ", target: "que le parc soit interdit aux vélos", after: ".", nature: "Proposition subordonnée complétive", func: "Complément d'objet direct (COD)", targetWords: ["demande"], targetDisplay: "demande", hint: "Il n'y a pas de nom antécédent devant « que », mais un verbe de volonté.", explanation: "Subordonnée complétive COD du verbe « demande ».", source: "Cours 2nde • III.a" },
+            { before: "Je savais ", target: "que tu viendrais", after: ".", nature: "Proposition subordonnée complétive", func: "Complément d'objet direct (COD)", targetWords: ["savais"], targetDisplay: "savais", hint: "Je savais quoi ? « Que tu viendrais ».", explanation: "Subordonnée complétive COD du verbe « savais ».", source: "PDF Ex. 2" },
+            { before: "", target: "Que les spectateurs applaudissent", after: " est toujours rassurant.", nature: "Proposition subordonnée complétive", func: "Sujet du verbe", targetWords: ["est"], targetDisplay: "est", hint: "Qu'est-ce qui est toujours rassurant ?", explanation: "Subordonnée complétive en tête de phrase occupant la fonction de sujet du verbe « est ».", source: "Cours 2nde • III.a" },
+            { before: "Le plus important est ", target: "qu'ils arrivent vite", after: ".", nature: "Proposition subordonnée complétive", func: "Attribut du sujet", targetWords: ["important"], targetDisplay: "important (le plus important)", hint: "Placée après le verbe d'état « est ».", explanation: "Subordonnée complétive attribut du sujet « le plus important ».", source: "Cours 2nde • III.a" },
+            { before: "L'idée ", target: "que tu rates cet événement", after: " me déprime.", nature: "Proposition subordonnée complétive", func: "Complément du nom", targetWords: ["idée"], targetDisplay: "idée", hint: "Attention : « que » n'est pas un pronom relatif ici (on ne peut pas dire *tu rates l'idée).", explanation: "Subordonnée complétive complément du nom « idée ».", source: "Cours 2nde • III.a" },
+            { before: "Je suis content ", target: "que tu sois là", after: ".", nature: "Proposition subordonnée complétive", func: "Complément de l'adjectif", targetWords: ["content"], targetDisplay: "content", hint: "Elle complète l'adjectif qualificatif « content ».", explanation: "Subordonnée complétive complément de l'adjectif « content ».", source: "Cours 2nde • III.a" },
+            { before: "Le témoin affirme ", target: "qu'il a vu la voiture démarrer", after: ".", nature: "Proposition subordonnée complétive", func: "Complément d'objet direct (COD)", targetWords: ["affirme"], targetDisplay: "affirme", hint: "Complète un verbe de déclaration.", explanation: "Subordonnée complétive COD du verbe « affirme ».", source: "Entraînement 2nde" },
+            { before: "Nous doutons ", target: "qu'il puisse terminer à temps", after: ".", nature: "Proposition subordonnée complétive", func: "Complément d'objet indirect (COI)", targetWords: ["doutons"], targetDisplay: "doutons", hint: "On dit « douter de quelque chose ».", explanation: "Subordonnée complétive COI du verbe « doutons ».", source: "Entraînement 2nde" },
+            { before: "Je suis persuadée ", target: "que nous réussirons", after: ".", nature: "Proposition subordonnée complétive", func: "Complément de l'adjectif", targetWords: ["persuadée"], targetDisplay: "persuadée", hint: "Elle complète l'adjectif « persuadée ».", explanation: "Subordonnée complétive complément de l'adjectif « persuadée ».", source: "Entraînement 2nde" },
+
+            // --- SUBORDONNÉES INTERROGATIVES INDIRECTES (45-52) ---
+            { before: "Je me demande ", target: "pourquoi Sylvie est en retard", after: ".", nature: "Proposition subordonnée interrogative indirecte", func: "Complément d'objet direct (COD)", targetWords: ["demande"], targetDisplay: "demande", hint: "Correspond à la question directe : « Pourquoi Sylvie est-elle en retard ? »", explanation: "Subordonnée interrogative indirecte introduite par « pourquoi », COD de « demande ».", source: "PDF Ex. 2" },
+            { before: "Dis-moi ", target: "s'il est heureux", after: ".", nature: "Proposition subordonnée interrogative indirecte", func: "Complément d'objet direct (COD)", targetWords: ["Dis"], targetDisplay: "Dis", hint: "« Si » introduit ici une question indirecte (Est-il heureux ?), pas une condition.", explanation: "Subordonnée interrogative indirecte introduite par « si », toujours COD du verbe principal.", source: "Cours 2nde • III.f" },
+            { before: "J'ignore ", target: "qui il a rencontré", after: ".", nature: "Proposition subordonnée interrogative indirecte", func: "Complément d'objet direct (COD)", targetWords: ["ignore"], targetDisplay: "ignore", hint: "Question directe correspondante : « Qui a-t-il rencontré ? »", explanation: "Subordonnée interrogative indirecte COD du verbe « ignore ».", source: "Cours 2nde • III.f" },
+            { before: "Personne ne comprend ", target: "comment elle a pu obtenir ces renseignements", after: ".", nature: "Proposition subordonnée interrogative indirecte", func: "Complément d'objet direct (COD)", targetWords: ["comprend"], targetDisplay: "comprend", hint: "Introduite par le mot interrogatif « comment ».", explanation: "Subordonnée interrogative indirecte COD du verbe « comprend ».", source: "Cours 2nde • III.f" },
+            { before: "Je me demande ", target: "quelle sera sa réaction", after: ".", nature: "Proposition subordonnée interrogative indirecte", func: "Complément d'objet direct (COD)", targetWords: ["demande"], targetDisplay: "demande", hint: "Introduite par le déterminant interrogatif « quelle ».", explanation: "Subordonnée interrogative indirecte COD du verbe « demande ».", source: "Cours 2nde • III.f" },
+            { before: "Explique-nous ", target: "où tu as rangé les dossiers", after: ".", nature: "Proposition subordonnée interrogative indirecte", func: "Complément d'objet direct (COD)", targetWords: ["Explique"], targetDisplay: "Explique", hint: "« Où » n'a pas de nom antécédent ici : c'est un adverbe interrogatif.", explanation: "Subordonnée interrogative indirecte COD du verbe « Explique ».", source: "Entraînement 2nde" },
+            { before: "Nous ne savons pas ", target: "combien de temps durera la réunion", after: ".", nature: "Proposition subordonnée interrogative indirecte", func: "Complément d'objet direct (COD)", targetWords: ["savons"], targetDisplay: "savons", hint: "Correspond à la question : « Combien de temps durera la réunion ? »", explanation: "Subordonnée interrogative indirecte COD du verbe « savons ».", source: "Entraînement 2nde" },
+            { before: "Dis-moi ", target: "ce qu'il compte faire", after: ".", nature: "Proposition subordonnée interrogative indirecte", func: "Complément d'objet direct (COD)", targetWords: ["Dis"], targetDisplay: "Dis", hint: "Correspond à : « Que compte-t-il faire ? »", explanation: "Subordonnée interrogative indirecte introduite par « ce qu' », COD de « Dis ».", source: "Cours 2nde • III.f" },
+
+            // --- SUBORDONNÉES INFINITIVES (53-58) ---
+            { before: "J'entends ", target: "siffler le train", after: ".", nature: "Proposition subordonnée infinitive", func: "Complément d'objet direct (COD)", targetWords: ["entends"], targetDisplay: "entends", hint: "Pas de mot subordonnant + verbe à l'infinitif avec son sujet propre (« le train ») après un verbe de perception.", explanation: "Subordonnée infinitive (« le train » est le sujet propre de « siffler »), COD de « entends ».", source: "Cours 2nde • III.b" },
+            { before: "J'écoute ", target: "palpiter le vent", after: " cependant qu'à la vitre noire toque une branche.", nature: "Proposition subordonnée infinitive", func: "Complément d'objet direct (COD)", targetWords: ["écoute"], targetDisplay: "écoute", hint: "« Le vent » est le sujet du verbe à l'infinitif « palpiter ».", explanation: "Subordonnée infinitive COD du verbe de perception « écoute ».", source: "PDF Ex. 6.a" },
+            { before: "Je m'amusais à voir, de ma fenêtre, ", target: "les passants trotter", after: ".", nature: "Proposition subordonnée infinitive", func: "Complément d'objet direct (COD)", targetWords: ["voir"], targetDisplay: "voir", hint: "« Les passants » font l'action de « trotter » après le verbe de perception « voir ».", explanation: "Subordonnée infinitive COD du verbe « voir ».", source: "PDF Ex. 6.b" },
+            { before: "Allons voir ", target: "le matin se lever sur les monts", after: ".", nature: "Proposition subordonnée infinitive", func: "Complément d'objet direct (COD)", targetWords: ["voir"], targetDisplay: "voir", hint: "« Le matin » est le sujet propre de l'infinitif « se lever ».", explanation: "Subordonnée infinitive COD du verbe « voir ».", source: "PDF Ex. 6.c" },
+            { before: "Elle entendit ", target: "grincer la porte du perron", after: ".", nature: "Proposition subordonnée infinitive", func: "Complément d'objet direct (COD)", targetWords: ["entendit"], targetDisplay: "entendit", hint: "Verbe de perception + infinitif ayant son propre sujet (« la porte »).", explanation: "Subordonnée infinitive COD du verbe « entendit ».", source: "PDF Ex. 6.d" },
+            { before: "Je sentais ", target: "mon cœur battre avec force", after: ".", nature: "Proposition subordonnée infinitive", func: "Complément d'objet direct (COD)", targetWords: ["sentais"], targetDisplay: "sentais", hint: "« Mon cœur » est le sujet propre de « battre ».", explanation: "Subordonnée infinitive COD du verbe de perception « sentais ».", source: "PDF Ex. 7.b" },
+
+            // --- SUBORDONNÉES PARTICIPIALES (59-64) ---
+            { before: "", target: "Les parts ayant été faites", after: ", le lion parla.", nature: "Proposition subordonnée participiale", func: "Complément circonstanciel de temps", targetWords: ["parla"], targetDisplay: "parla", hint: "Aucun mot subordonnant + participe passé (« ayant été faites ») avec son sujet propre (« Les parts »).", explanation: "Subordonnée participiale complément circonstanciel de temps du verbe « parla ».", source: "Cours 2nde • III.e" },
+            { before: "", target: "La neige tombant depuis la veille", after: ", toutes les routes étaient bloquées.", nature: "Proposition subordonnée participiale", func: "Complément circonstanciel de cause", targetWords: ["étaient", "bloquées"], targetDisplay: "étaient bloquées", hint: "Participe présent (« tombant ») avec son sujet propre (« La neige »). Exprime la cause.", explanation: "Subordonnée participiale complément circonstanciel de cause de « étaient bloquées ».", source: "Cours 2nde • III.e" },
+            { before: "", target: "La chance aidant", after: ", les explorateurs reviendront sains et saufs.", nature: "Proposition subordonnée participiale", func: "Complément circonstanciel d'hypothèse (condition)", targetWords: ["reviendront"], targetDisplay: "reviendront", hint: "Équivaut à « Si la chance les aide... ».", explanation: "Subordonnée participiale complément circonstanciel de condition de « reviendront ».", source: "Cours 2nde • III.e" },
+            { before: "", target: "L'opération terminée", after: ", les garçons causent entre eux.", nature: "Proposition subordonnée participiale", func: "Complément circonstanciel de temps", targetWords: ["causent"], targetDisplay: "causent", hint: "Participe passé (« terminée ») avec son sujet propre (« L'opération »).", explanation: "Subordonnée participiale complément circonstanciel de temps de « causent ».", source: "PDF Ex. 6.e" },
+            { before: "", target: "La pluie ne cessant pas", after: ", tout Brest se promenait dans les rues.", nature: "Proposition subordonnée participiale", func: "Complément circonstanciel de cause", targetWords: ["promenait"], targetDisplay: "se promenait", hint: "Participe présent (« cessant ») avec son sujet propre (« La pluie »).", explanation: "Subordonnée participiale complément circonstanciel de cause (ou concession) de « se promenait ».", source: "PDF Ex. 6.f" },
+            { before: "", target: "Le dernier visiteur descendu", after: ", une des grues saisit la passerelle.", nature: "Proposition subordonnée participiale", func: "Complément circonstanciel de temps", targetWords: ["saisit"], targetDisplay: "saisit", hint: "Équivaut à « Quand le dernier visiteur fut descendu... ».", explanation: "Subordonnée participiale complément circonstanciel de temps du verbe « saisit ».", source: "PDF Ex. 6.g" },
+
+            // --- CIRCONSTANCIELLES DE TEMPS (65-69) ---
+            { before: "Prépare-toi ", target: "avant qu'il n'arrive", after: " !", nature: "Proposition subordonnée circonstancielle de temps", func: "Complément circonstanciel de temps", targetWords: ["Prépare"], targetDisplay: "Prépare", hint: "Introduite par la locution conjonctive « avant que ».", explanation: "Subordonnée circonstancielle de temps (postériorité), CC de temps de « Prépare ».", source: "Cours 2nde • III.d.1" },
+            { before: "", target: "Après qu'il a mangé", after: ", il va dormir.", nature: "Proposition subordonnée circonstancielle de temps", func: "Complément circonstanciel de temps", targetWords: ["va", "dormir"], targetDisplay: "va dormir", hint: "Situe l'action dans le temps grâce à « après que ».", explanation: "Subordonnée circonstancielle de temps, CC de temps de « va dormir ».", source: "Cours 2nde • III.d.1" },
+            { before: "", target: "Pendant que les enfants dorment", after: ", nous travaillons.", nature: "Proposition subordonnée circonstancielle de temps", func: "Complément circonstanciel de temps", targetWords: ["travaillons"], targetDisplay: "travaillons", hint: "Exprime la simultanéité avec « pendant que ».", explanation: "Subordonnée circonstancielle de temps, CC de temps de « travaillons ».", source: "Cours 2nde • III.d.1" },
+            { before: "", target: "Dès que tu auras fini tes devoirs", after: ", tu m'accompagneras à la piscine.", nature: "Proposition subordonnée circonstancielle de temps", func: "Complément circonstanciel de temps", targetWords: ["accompagneras"], targetDisplay: "accompagneras", hint: "« Dès que » indique le moment précis où l'action principale pourra avoir lieu.", explanation: "Subordonnée circonstancielle de temps, CC de temps de « accompagneras ».", source: "PDF Ex. 2" },
+            { before: "Les lumières s'éteignirent ", target: "lorsque le spectacle commença", after: ".", nature: "Proposition subordonnée circonstancielle de temps", func: "Complément circonstanciel de temps", targetWords: ["éteignirent"], targetDisplay: "s'éteignirent", hint: "« Lorsque » est synonyme de « quand ».", explanation: "Subordonnée circonstancielle de temps, CC de temps de « s'éteignirent ».", source: "Entraînement 2nde" },
+
+            // --- CIRCONSTANCIELLES DE CAUSE (70-74) ---
+            { before: "Le joueur a été expulsé ", target: "parce qu'il avait contesté la décision de l'arbitre", after: ".", nature: "Proposition subordonnée circonstancielle de cause", func: "Complément circonstanciel de cause", targetWords: ["a", "été", "expulsé"], targetDisplay: "a été expulsé", hint: "Répond à la question « Pourquoi a-t-il été expulsé ? ».", explanation: "Subordonnée circonstancielle de cause introduite par « parce que ».", source: "Cours 2nde • II.B.b" },
+            { before: "Le malade s'agite ", target: "parce qu'il souffle", after: ".", nature: "Proposition subordonnée circonstancielle de cause", func: "Complément circonstanciel de cause", targetWords: ["agite"], targetDisplay: "s'agite", hint: "« Parce que » introduit la raison de l'agitation.", explanation: "Subordonnée circonstancielle de cause, CC de cause de « s'agite ».", source: "PDF Ex. 2" },
+            { before: "Je suis restée chez moi ", target: "parce que j'avais du travail", after: ".", nature: "Proposition subordonnée circonstancielle de cause", func: "Complément circonstanciel de cause", targetWords: ["suis", "restée"], targetDisplay: "suis restée", hint: "Indique la cause de l'action principale.", explanation: "Subordonnée circonstancielle de cause, CC de cause de « suis restée ».", source: "Cours 2nde • III.d.4" },
+            { before: "", target: "Comme il pleuvait à verse", after: ", le match fut reporté.", nature: "Proposition subordonnée circonstancielle de cause", func: "Complément circonstanciel de cause", targetWords: ["fut", "reporté"], targetDisplay: "fut reporté", hint: "En tête de phrase, « comme » exprime souvent la cause (= puisque).", explanation: "Subordonnée circonstancielle de cause, CC de cause de « fut reporté ».", source: "Entraînement 2nde" },
+            { before: "Nous prendrons le train ", target: "puisque la voiture est en panne", after: ".", nature: "Proposition subordonnée circonstancielle de cause", func: "Complément circonstanciel de cause", targetWords: ["prendrons"], targetDisplay: "prendrons", hint: "« Puisque » introduit une cause connue des interlocuteurs.", explanation: "Subordonnée circonstancielle de cause, CC de cause de « prendrons ».", source: "Entraînement 2nde" },
+
+            // --- CIRCONSTANCIELLES DE CONSÉQUENCE (75-79) ---
+            { before: "Il a lu tant de livres ", target: "qu'il s'est fatigué la vue", after: ".", nature: "Proposition subordonnée circonstancielle de conséquence", func: "Complément circonstanciel de conséquence", targetWords: ["a", "lu"], targetDisplay: "a lu", hint: "Corrélation « tant de... que » : exprime le résultat réel.", explanation: "Subordonnée circonstancielle de conséquence, CC de conséquence de « a lu ».", source: "Cours 2nde • III.d.3" },
+            { before: "L'incendie a pris dans la scierie ", target: "de sorte qu'on a dû évacuer les maisons environnantes", after: ".", nature: "Proposition subordonnée circonstancielle de conséquence", func: "Complément circonstanciel de conséquence", targetWords: ["a", "pris"], targetDisplay: "a pris", hint: "« De sorte que » + indicatif exprime un effet réel.", explanation: "Subordonnée circonstancielle de conséquence, CC de conséquence de « a pris ».", source: "Cours 2nde • III.d.3" },
+            { before: "Notre voisin est malade ", target: "au point qu'il n'est plus capable de se lever", after: ".", nature: "Proposition subordonnée circonstancielle de conséquence", func: "Complément circonstanciel de conséquence", targetWords: ["est"], targetDisplay: "est", hint: "« Au point que » marque l'intensité et sa conséquence.", explanation: "Subordonnée circonstancielle de conséquence, CC de conséquence de « est ».", source: "Cours 2nde • III.d.3" },
+            { before: "Il pleut tellement ", target: "que les rues sont inondées", after: ".", nature: "Proposition subordonnée circonstancielle de conséquence", func: "Complément circonstanciel de conséquence", targetWords: ["pleut"], targetDisplay: "pleut", hint: "« Tellement... que » introduit une conséquence.", explanation: "Subordonnée circonstancielle de conséquence, CC de conséquence de « pleut ».", source: "PDF Ex. 4" },
+            { before: "Il était tard, ", target: "si bien que nous sommes rentrés", after: ".", nature: "Proposition subordonnée circonstancielle de conséquence", func: "Complément circonstanciel de conséquence", targetWords: ["était"], targetDisplay: "était", hint: "« Si bien que » exprime le résultat de l'heure tardive.", explanation: "Subordonnée circonstancielle de conséquence, CC de conséquence de « était ».", source: "PDF Ex. 4" },
+
+            // --- CIRCONSTANCIELLES DE BUT (80-84) ---
+            { before: "Je te laisse ", target: "pour que tu vaques à tes occupations", after: ".", nature: "Proposition subordonnée circonstancielle de but", func: "Complément circonstanciel de but", targetWords: ["laisse"], targetDisplay: "laisse", hint: "« Pour que » + subjonctif exprime un effet souhaité.", explanation: "Subordonnée circonstancielle de but, CC de but de « laisse ».", source: "Cours 2nde • III.d.2" },
+            { before: "Nous travaillons ", target: "afin que nos résultats s'améliorent", after: ".", nature: "Proposition subordonnée circonstancielle de but", func: "Complément circonstanciel de but", targetWords: ["travaillons"], targetDisplay: "travaillons", hint: "« Afin que » indique l'objectif recherché.", explanation: "Subordonnée circonstancielle de but, CC de but de « travaillons ».", source: "Cours 2nde • III.d.2" },
+            { before: "Articulez nettement ", target: "pour que tout le monde vous comprenne", after: ".", nature: "Proposition subordonnée circonstancielle de but", func: "Complément circonstanciel de but", targetWords: ["Articulez"], targetDisplay: "Articulez", hint: "Dans quel but faut-il articuler ?", explanation: "Subordonnée circonstancielle de but, CC de but de « Articulez ».", source: "PDF Ex. 5" },
+            { before: "Il se plaça au dernier rang ", target: "de manière qu'on ne le remarque pas", after: ".", nature: "Proposition subordonnée circonstancielle de but", func: "Complément circonstanciel de but", targetWords: ["plaça"], targetDisplay: "se plaça", hint: "« De manière que » + subjonctif exprime l'intention.", explanation: "Subordonnée circonstancielle de but, CC de but de « se plaça ».", source: "PDF Ex. 5" },
+            { before: "La lampe fut allumée ", target: "de façon que chacun puisse lire", after: ".", nature: "Proposition subordonnée circonstancielle de but", func: "Complément circonstanciel de but", targetWords: ["fut", "allumée"], targetDisplay: "fut allumée", hint: "Exprime l'objectif visé par l'action.", explanation: "Subordonnée circonstancielle de but, CC de but de « fut allumée ».", source: "PDF Ex. 5" },
+
+            // --- CIRCONSTANCIELLES D'HYPOTHÈSE / CONDITION (85-89) ---
+            { before: "", target: "Si tu n'étais pas maladroit", after: ", je t'aurais confié plus de responsabilités.", nature: "Proposition subordonnée circonstancielle d'hypothèse (condition)", func: "Complément circonstanciel d'hypothèse (condition)", targetWords: ["aurais", "confié"], targetDisplay: "aurais confié", hint: "Introduite par « si » exprimant une condition irréelle.", explanation: "Subordonnée circonstancielle d'hypothèse (condition), CC de condition de « aurais confié ».", source: "PDF Ex. 2" },
+            { before: "", target: "S'il faisait beau", after: ", je sortirais.", nature: "Proposition subordonnée circonstancielle d'hypothèse (condition)", func: "Complément circonstanciel d'hypothèse (condition)", targetWords: ["sortirais"], targetDisplay: "sortirais", hint: "Exprime la condition nécessaire pour sortir.", explanation: "Subordonnée circonstancielle d'hypothèse (condition), CC de condition de « sortirais ».", source: "Cours 2nde • III.d.7" },
+            { before: "Je sortirai ", target: "à condition qu'il fasse beau", after: ".", nature: "Proposition subordonnée circonstancielle d'hypothèse (condition)", func: "Complément circonstanciel d'hypothèse (condition)", targetWords: ["sortirai"], targetDisplay: "sortirai", hint: "« À condition que » introduit une condition.", explanation: "Subordonnée circonstancielle d'hypothèse (condition), CC de condition de « sortirai ».", source: "Cours 2nde • III.d.7" },
+            { before: "Il dînera avec nous, ", target: "à moins qu'il ne soit retardé", after: ".", nature: "Proposition subordonnée circonstancielle d'hypothèse (condition)", func: "Complément circonstanciel d'hypothèse (condition)", targetWords: ["dînera"], targetDisplay: "dînera", hint: "« À moins que » exprime une hypothèse restrictive.", explanation: "Subordonnée circonstancielle d'hypothèse (condition), CC de condition de « dînera ».", source: "Cours 2nde • III.d.7" },
+            { before: "", target: "Si vous tournez à gauche", after: ", vous apercevrez l'hôtel de ville.", nature: "Proposition subordonnée circonstancielle d'hypothèse (condition)", func: "Complément circonstanciel d'hypothèse (condition)", targetWords: ["apercevrez"], targetDisplay: "apercevrez", hint: "Introduite par « si ».", explanation: "Subordonnée circonstancielle d'hypothèse (condition), CC de condition de « apercevrez ».", source: "Cours 2nde • III.d.7" },
+
+            // --- CIRCONSTANCIELLES DE CONCESSION (90-93) ---
+            { before: "", target: "Bien qu'il ait reconnu ses qualités", after: ", il n'a pas apprécié ce spectacle.", nature: "Proposition subordonnée circonstancielle de concession", func: "Complément circonstanciel de concession", targetWords: ["a", "apprécié"], targetDisplay: "a apprécié", hint: "« Bien que » + subjonctif exprime un obstacle qui n'empêche pas l'action.", explanation: "Subordonnée circonstancielle de concession, CC de concession de « a apprécié ».", source: "Cours 2nde • III.d.5" },
+            { before: "", target: "Tout adroites qu'elles étaient", after: ", elles n'ont pu faire le montage.", nature: "Proposition subordonnée circonstancielle de concession", func: "Complément circonstanciel de concession", targetWords: ["ont", "pu"], targetDisplay: "ont pu", hint: "Malgré leur adresse, elles n'ont pas réussi.", explanation: "Subordonnée circonstancielle de concession, CC de concession de « ont pu ».", source: "Cours 2nde • III.d.8" },
+            { before: "Nous partirons en randonnée ", target: "quoique le ciel soit menaçant", after: ".", nature: "Proposition subordonnée circonstancielle de concession", func: "Complément circonstanciel de concession", targetWords: ["partirons"], targetDisplay: "partirons", hint: "« Quoique » (en un mot) est synonyme de « bien que ».", explanation: "Subordonnée circonstancielle de concession, CC de concession de « partirons ».", source: "Entraînement 2nde" },
+            { before: "Il continue de courir ", target: "même s'il est épuisé", after: ".", nature: "Proposition subordonnée circonstancielle de concession", func: "Complément circonstanciel de concession", targetWords: ["continue"], targetDisplay: "continue", hint: "« Même si » exprime une concession.", explanation: "Subordonnée circonstancielle de concession, CC de concession de « continue ».", source: "Entraînement 2nde" },
+
+            // --- CIRCONSTANCIELLES D'OPPOSITION (94-97) ---
+            { before: "Il joue, ", target: "tandis que tu lis", after: ".", nature: "Proposition subordonnée circonstancielle d'opposition", func: "Complément circonstanciel d'opposition", targetWords: ["joue"], targetDisplay: "joue", hint: "« Tandis que » oppose deux actions simultanées.", explanation: "Subordonnée circonstancielle d'opposition, CC d'opposition de « joue ».", source: "Cours 2nde • III.d.8" },
+            { before: "", target: "Alors qu'elle est supposée être fatiguée", after: ", nous l'avons vue danser toute la nuit.", nature: "Proposition subordonnée circonstancielle d'opposition", func: "Complément circonstanciel d'opposition", targetWords: ["avons", "vue"], targetDisplay: "avons vue", hint: "« Alors que » souligne le contraste entre deux faits.", explanation: "Subordonnée circonstancielle d'opposition, CC d'opposition de « avons vue ».", source: "Cours 2nde • III.d.8" },
+            { before: "Certains préfèrent la mer ", target: "tandis que d'autres adorent la montagne", after: ".", nature: "Proposition subordonnée circonstancielle d'opposition", func: "Complément circonstanciel d'opposition", targetWords: ["préfèrent"], targetDisplay: "préfèrent", hint: "Met en parallèle deux goûts opposés.", explanation: "Subordonnée circonstancielle d'opposition, CC d'opposition de « préfèrent ».", source: "Entraînement 2nde" },
+            { before: "Il gardait son calme ", target: "alors que tout le monde paniquait", after: ".", nature: "Proposition subordonnée circonstancielle d'opposition", func: "Complément circonstanciel d'opposition", targetWords: ["gardait"], targetDisplay: "gardait", hint: "« Alors que » oppose son calme à la panique générale.", explanation: "Subordonnée circonstancielle d'opposition, CC d'opposition de « gardait ».", source: "Entraînement 2nde" },
+
+            // --- CIRCONSTANCIELLES DE COMPARAISON (98-100) ---
+            { before: "Ils jouent dans l'eau ", target: "ainsi que s'ébattent des dauphins", after: ".", nature: "Proposition subordonnée circonstancielle de comparaison", func: "Complément circonstanciel de comparaison", targetWords: ["jouent"], targetDisplay: "jouent", hint: "« Ainsi que » établit une comparaison.", explanation: "Subordonnée circonstancielle de comparaison, CC de comparaison de « jouent ».", source: "Cours 2nde • III.d.6" },
+            { before: "Il parle ", target: "comme parlerait un grand orateur", after: ".", nature: "Proposition subordonnée circonstancielle de comparaison", func: "Complément circonstanciel de comparaison", targetWords: ["parle"], targetDisplay: "parle", hint: "« Comme » introduit ici une comparaison.", explanation: "Subordonnée circonstancielle de comparaison, CC de comparaison de « parle ».", source: "Entraînement 2nde" },
+            { before: "Ce film est bien meilleur ", target: "que je ne l'avais imaginé", after: ".", nature: "Proposition subordonnée circonstancielle de comparaison", func: "Complément circonstanciel de comparaison", targetWords: ["meilleur"], targetDisplay: "meilleur", hint: "Comparatif « meilleur... que ».", explanation: "Subordonnée circonstancielle de comparaison, CC de comparaison de « meilleur ».", source: "Entraînement 2nde" }
+        ];
+
+        // =========================================================================
+        // 3. ÉTAT DE L'APPLICATION, MULTI-SELECT & MÉLANGE ALÉATOIRE
+        // =========================================================================
+        const SUBTYPE_DEFINITIONS = [
+            { id: "indep_juxta", label: "Indépendante juxtaposée", match: q => q.nature === "Proposition indépendante juxtaposée" },
+            { id: "indep_coord", label: "Indépendante coordonnée", match: q => q.nature === "Proposition indépendante coordonnée" },
+            { id: "principale", label: "Proposition principale", match: q => q.nature === "Proposition principale" },
+            { id: "relative", label: "Subordonnée relative", match: q => q.nature === "Proposition subordonnée relative" },
+            { id: "completive", label: "Subordonnée complétive (par « que »)", match: q => q.nature === "Proposition subordonnée complétive" },
+            { id: "interrogative", label: "Subordonnée interrogative indirecte", match: q => q.nature === "Proposition subordonnée interrogative indirecte" },
+            { id: "infinitive", label: "Subordonnée infinitive", match: q => q.nature === "Proposition subordonnée infinitive" },
+            { id: "participiale", label: "Subordonnée participiale", match: q => q.nature === "Proposition subordonnée participiale" },
+            { id: "circ_temps", label: "Circonstancielle de temps", match: q => q.nature === "Proposition subordonnée circonstancielle de temps" },
+            { id: "circ_cause", label: "Circonstancielle de cause", match: q => q.nature === "Proposition subordonnée circonstancielle de cause" },
+            { id: "circ_consequence", label: "Circonstancielle de conséquence", match: q => q.nature === "Proposition subordonnée circonstancielle de conséquence" },
+            { id: "circ_but", label: "Circonstancielle de but", match: q => q.nature === "Proposition subordonnée circonstancielle de but" },
+            { id: "circ_hypothese", label: "Circonstancielle d'hypothèse (condition)", match: q => q.nature === "Proposition subordonnée circonstancielle d'hypothèse (condition)" },
+            { id: "circ_concession", label: "Circonstancielle de concession", match: q => q.nature === "Proposition subordonnée circonstancielle de concession" },
+            { id: "circ_opposition", label: "Circonstancielle d'opposition", match: q => q.nature === "Proposition subordonnée circonstancielle d'opposition" },
+            { id: "circ_comparaison", label: "Circonstancielle de comparaison", match: q => q.nature === "Proposition subordonnée circonstancielle de comparaison" }
+        ];
+
+        let selectedSubtypeIds = new Set(SUBTYPE_DEFINITIONS.map(s => s.id));
+        let autocompleteEnabled = true;
+
+        // Mélange de Fisher-Yates (ordre 100% aléatoire)
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        let activeQuestions = shuffleArray(ALL_QUESTIONS);
+        let currentIndex = 0;
+        let score = 0;
+        let answeredCount = 0;
+        let isAnswered = false;
+        let mistakes = [];
+
+        // État de l'autocomplétion (pour 'nature' et 'function')
+        const dropdownState = {
+            nature: { filtered: [...NATURES], highlighted: -1 },
+            function: { filtered: [...FUNCTIONS], highlighted: -1 }
+        };
+
+        // État de la sélection de mots ("Choisir le mot")
+        let wordSelectionActive = false;
+        let selectedWordTokens = []; // [{ id: number, text: string, norm: string }]
+
+        // Références DOM
+        const natureInput = document.getElementById('nature-input');
+        const functionInput = document.getElementById('function-input');
+        const natureList = document.getElementById('nature-list');
+        const functionList = document.getElementById('function-list');
+        const submitBtn = document.getElementById('submit-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const feedbackBox = document.getElementById('feedback-box');
+        const hintBox = document.getElementById('hint-box');
+
+        // =========================================================================
+        // 4. NAVIGATION ENTRE ONGLETS & NORMALISATION DU TEXTE
+        // =========================================================================
+        function switchTab(tabName) {
+            const viewCours = document.getElementById('view-cours');
+            const viewExercices = document.getElementById('view-exercices');
+            const tabCours = document.getElementById('tab-cours');
+            const tabExercices = document.getElementById('tab-exercices');
+
+            const activeClasses = ['bg-white', 'text-indigo-600', 'shadow-sm'];
+            const inactiveClasses = ['text-slate-600', 'hover:text-slate-900'];
+
+            if (tabName === 'cours') {
+                viewCours.classList.remove('hidden');
+                viewExercices.classList.add('hidden');
+                tabCours.classList.add(...activeClasses);
+                tabCours.classList.remove(...inactiveClasses);
+                tabCours.setAttribute('aria-selected', 'true');
+                tabExercices.classList.remove(...activeClasses);
+                tabExercices.classList.add(...inactiveClasses);
+                tabExercices.setAttribute('aria-selected', 'false');
+            } else {
+                viewCours.classList.add('hidden');
+                viewExercices.classList.remove('hidden');
+                tabExercices.classList.add(...activeClasses);
+                tabExercices.classList.remove(...inactiveClasses);
+                tabExercices.setAttribute('aria-selected', 'true');
+                tabCours.classList.remove(...activeClasses);
+                tabCours.classList.add(...inactiveClasses);
+                tabCours.setAttribute('aria-selected', 'false');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function normalizeText(str) {
+            return (str || '')
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[’']/g, " ")
+                .replace(/[^a-z0-9\s()]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        // =========================================================================
+        // 5. GESTION DU MULTI-SELECT & DU MODE AUTOCOMPLÉTION (ON / OFF)
+        // =========================================================================
+        function initMultiselectUI() {
+            const container = document.getElementById('multiselect-options');
+            if (!container) return;
+
+            container.innerHTML = SUBTYPE_DEFINITIONS.map(sub => {
+                const count = ALL_QUESTIONS.filter(sub.match).length;
+                return `
+                    <label class="flex items-center justify-between gap-2 py-2 px-2 rounded-lg hover:bg-slate-50 cursor-pointer select-none">
+                        <div class="flex items-center gap-2.5">
+                            <input type="checkbox" value="${sub.id}" checked onchange="onSubtypeCheckboxChange(this)"
+                                class="subtype-checkbox w-4 h-4 rounded text-indigo-600 border-slate-300 focus:ring-indigo-500 cursor-pointer" />
+                            <span class="text-xs font-medium text-slate-800">${escapeHtml(sub.label)}</span>
+                        </div>
+                        <span class="text-[11px] font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full">${count}</span>
+                    </label>
+                `;
+            }).join('');
+
+            updateMultiselectCountLabel();
+        }
+
+        function toggleMultiselectMenu() {
+            const dropdown = document.getElementById('multiselect-dropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        function onSubtypeCheckboxChange(checkbox) {
+            if (checkbox.checked) {
+                selectedSubtypeIds.add(checkbox.value);
+            } else {
+                selectedSubtypeIds.delete(checkbox.value);
+            }
+            updateMultiselectCountLabel();
+        }
+
+        function selectAllTypes() {
+            selectedSubtypeIds = new Set(SUBTYPE_DEFINITIONS.map(s => s.id));
+            document.querySelectorAll('.subtype-checkbox').forEach(cb => cb.checked = true);
+            updateMultiselectCountLabel();
+        }
+
+        function deselectAllTypes() {
+            selectedSubtypeIds.clear();
+            document.querySelectorAll('.subtype-checkbox').forEach(cb => cb.checked = false);
+            updateMultiselectCountLabel();
+        }
+
+        function getFilteredQuestionsFromSelection() {
+            if (selectedSubtypeIds.size === 0) return [];
+            const activeMatchers = SUBTYPE_DEFINITIONS
+                .filter(s => selectedSubtypeIds.has(s.id))
+                .map(s => s.match);
+            return ALL_QUESTIONS.filter(q => activeMatchers.some(fn => fn(q)));
+        }
+
+        function updateMultiselectCountLabel() {
+            const matching = getFilteredQuestionsFromSelection();
+            const infoEl = document.getElementById('multiselect-count-info');
+            if (infoEl) {
+                infoEl.textContent = matching.length === 0
+                    ? "⚠️ Sélectionne au moins un type"
+                    : `${matching.length} phrase${matching.length > 1 ? 's' : ''} sélectionnée${matching.length > 1 ? 's' : ''}`;
+                infoEl.className = matching.length === 0
+                    ? "text-xs font-bold text-rose-600"
+                    : "text-xs font-semibold text-slate-500";
+            }
+        }
+
+        function applyMultiselectFilter() {
+            const matching = getFilteredQuestionsFromSelection();
+            if (matching.length === 0) {
+                selectAllTypes();
+            }
+            const finalPool = getFilteredQuestionsFromSelection();
+            const summaryEl = document.getElementById('multiselect-summary');
+            if (selectedSubtypeIds.size === SUBTYPE_DEFINITIONS.length) {
+                summaryEl.textContent = `Tous les types (${finalPool.length})`;
+            } else {
+                summaryEl.textContent = `${selectedSubtypeIds.size} type${selectedSubtypeIds.size > 1 ? 's' : ''} (${finalPool.length})`;
+            }
+            document.getElementById('multiselect-dropdown').classList.add('hidden');
+            activeQuestions = shuffleArray(finalPool);
+            resetQuizState();
+            renderQuestion();
+        }
+
+        function toggleAutocompleteMode() {
+            autocompleteEnabled = !autocompleteEnabled;
+            updateAutocompleteToggleUI();
+            if (!autocompleteEnabled) {
+                hideDropdown('nature');
+                hideDropdown('function');
+                natureInput.placeholder = "";
+                functionInput.placeholder = "";
+            } else {
+                natureInput.placeholder = "Ex: relative, complétive, circonstancielle...";
+                functionInput.placeholder = "Ex: COD, complément de l'antécédent, aucune...";
+            }
+        }
+
+        function updateAutocompleteToggleUI() {
+            ['nature', 'function'].forEach(field => {
+                const btn = document.getElementById(`toggle-ac-${field}`);
+                const dot = document.getElementById(`ac-dot-${field}`);
+                const label = document.getElementById(`ac-label-${field}`);
+                const arrow = document.getElementById(`dropdown-arrow-${field}`);
+
+                if (autocompleteEnabled) {
+                    btn.className = "text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 hover:bg-indigo-200 transition flex items-center gap-1.5 cursor-pointer";
+                    dot.className = "w-2 h-2 rounded-full bg-indigo-600";
+                    label.textContent = "Autocomplétion : ON";
+                    arrow.classList.remove('hidden');
+                } else {
+                    btn.className = "text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 hover:bg-slate-300 transition flex items-center gap-1.5 cursor-pointer";
+                    dot.className = "w-2 h-2 rounded-full bg-slate-500";
+                    label.textContent = "Autocomplétion : OFF";
+                    arrow.classList.add('hidden');
+                }
+            });
+        }
+
+        function getItemsForField(field) {
+            return field === 'nature' ? NATURES : FUNCTIONS;
+        }
+
+        function getElementsForField(field) {
+            return field === 'nature'
+                ? { input: natureInput, list: natureList, clearBtn: document.getElementById('clear-nature-btn') }
+                : { input: functionInput, list: functionList, clearBtn: document.getElementById('clear-function-btn') };
+        }
+
+        function renderDropdown(field) {
+            const { list } = getElementsForField(field);
+            const state = dropdownState[field];
+
+            if (!autocompleteEnabled || state.filtered.length === 0) {
+                if (state.filtered.length === 0 && autocompleteEnabled) {
+                    list.innerHTML = `<li class="px-4 py-3 text-xs text-slate-400 italic">Aucune suggestion exacte — tu peux valider ta saisie libre !</li>`;
+                    list.classList.remove('hidden');
+                } else {
+                    list.classList.add('hidden');
+                }
+                return;
+            }
+
+            list.innerHTML = state.filtered.map((item, idx) => {
+                const isSelected = idx === state.highlighted;
+                return `
+                    <li role="option" aria-selected="${isSelected}"
+                        onmousedown="selectAutocompleteOption('${field}', ${idx})"
+                        class="px-4 py-2.5 cursor-pointer flex items-center justify-between gap-2 text-xs sm:text-sm transition-colors ${isSelected ? 'bg-indigo-50 text-indigo-900 font-semibold' : 'text-slate-700 hover:bg-slate-50'}">
+                        <span>${escapeHtml(item.label)}</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-500 shrink-0">${escapeHtml(item.group)}</span>
+                    </li>
+                `;
+            }).join('');
+
+            list.classList.remove('hidden');
+        }
+
+        function filterField(field, query) {
+            const items = getItemsForField(field);
+            const state = dropdownState[field];
+            const normQuery = normalizeText(query);
+
+            if (!normQuery) {
+                state.filtered = [...items];
+            } else {
+                const tokens = normQuery.split(' ').filter(Boolean);
+                state.filtered = items.filter(item => {
+                    const haystack = normalizeText(item.label + ' ' + item.keywords);
+                    return tokens.every(tok => haystack.includes(tok));
+                });
+            }
+            state.highlighted = state.filtered.length > 0 ? 0 : -1;
+            renderDropdown(field);
+        }
+
+        function selectAutocompleteOption(field, index) {
+            const state = dropdownState[field];
+            const chosen = state.filtered[index];
+            if (!chosen) return;
+
+            const { input, clearBtn } = getElementsForField(field);
+            input.value = chosen.label;
+            clearBtn.classList.remove('hidden');
+            hideDropdown(field);
+
+            if (field === 'nature') {
+                const norm = normalizeText(chosen.label);
+                if (norm.includes("independante")) {
+                    functionInput.value = "Aucune fonction (proposition indépendante)";
+                    document.getElementById('clear-function-btn').classList.remove('hidden');
+                } else if (norm === "proposition principale") {
+                    functionInput.value = "Aucune fonction (proposition principale)";
+                    document.getElementById('clear-function-btn').classList.remove('hidden');
+                } else {
+                    functionInput.focus();
+                }
+            }
+        }
+
+        function hideDropdown(field) {
+            const { list } = getElementsForField(field);
+            list.classList.add('hidden');
+            dropdownState[field].highlighted = -1;
+        }
+
+        function toggleDropdown(field) {
+            if (!autocompleteEnabled || isAnswered) return;
+            const { input, list } = getElementsForField(field);
+            if (list.classList.contains('hidden')) {
+                filterField(field, input.value);
+                input.focus();
+            } else {
+                hideDropdown(field);
+            }
+        }
+
+        function clearField(field) {
+            if (isAnswered) return;
+            const { input, clearBtn } = getElementsForField(field);
+            input.value = '';
+            clearBtn.classList.add('hidden');
+            if (autocompleteEnabled) {
+                filterField(field, '');
+            }
+            input.focus();
+        }
+
+        function bindAutocompleteField(field) {
+            const { input, list, clearBtn } = getElementsForField(field);
+            const state = dropdownState[field];
+
+            input.addEventListener('input', () => {
+                if (isAnswered) return;
+                clearBtn.classList.toggle('hidden', input.value.length === 0);
+                if (autocompleteEnabled) {
+                    filterField(field, input.value);
+                }
+            });
+
+            input.addEventListener('focus', () => {
+                if (!isAnswered && autocompleteEnabled) {
+                    filterField(field, input.value);
+                }
+            });
+
+            input.addEventListener('keydown', (e) => {
+                if (isAnswered) return;
+                const isOpen = autocompleteEnabled && !list.classList.contains('hidden');
+
+                if (e.key === 'ArrowDown' && autocompleteEnabled) {
+                    e.preventDefault();
+                    if (!isOpen) {
+                        filterField(field, input.value);
+                    } else if (state.filtered.length > 0) {
+                        state.highlighted = (state.highlighted + 1) % state.filtered.length;
+                        renderDropdown(field);
+                    }
+                } else if (e.key === 'ArrowUp' && autocompleteEnabled) {
+                    e.preventDefault();
+                    if (isOpen && state.filtered.length > 0) {
+                        state.highlighted = (state.highlighted - 1 + state.filtered.length) % state.filtered.length;
+                        renderDropdown(field);
+                    }
+                } else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    if (isOpen && state.highlighted >= 0 && state.filtered[state.highlighted]) {
+                        selectAutocompleteOption(field, state.highlighted);
+                    } else {
+                        checkAnswer();
+                    }
+                } else if (e.key === 'Escape') {
+                    hideDropdown(field);
+                }
+            });
+        }
+
+        bindAutocompleteField('nature');
+        bindAutocompleteField('function');
+
+        document.addEventListener('click', (e) => {
+            if (!document.getElementById('nature-wrapper').contains(e.target)) {
+                hideDropdown('nature');
+            }
+            if (!document.getElementById('function-wrapper').contains(e.target)) {
+                hideDropdown('function');
+            }
+            const msWrapper = document.getElementById('multiselect-wrapper');
+            if (msWrapper && !msWrapper.contains(e.target)) {
+                document.getElementById('multiselect-dropdown').classList.add('hidden');
+            }
+        });
+
+        // =========================================================================
+        // 6. INTERACTION DE SÉLECTION DES MOTS DANS LA PHRASE ("CHOISIR LE MOT")
+        // =========================================================================
+        function buildInteractiveSentence(q) {
+            const container = document.getElementById('sentence-display');
+            let tokenIdCounter = 0;
+
+            function tokenizeSegment(text, isHighlightedClause) {
+                if (!text) return '';
+                const parts = text.split(/([A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+)/);
+                return parts.map(part => {
+                    if (!part) return '';
+                    if (/^[A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+$/.test(part)) {
+                        const id = tokenIdCounter++;
+                        const norm = normalizeText(part);
+                        return `<span data-token-id="${id}" data-word="${escapeHtml(part)}" data-norm="${escapeHtml(norm)}" onclick="handleWordClick(this)" class="word-token inline-block rounded-md px-1 -mx-0.5 transition-all duration-150 ${isHighlightedClause ? '' : 'hover:bg-indigo-100/70'}">${escapeHtml(part)}</span>`;
+                    }
+                    return escapeHtml(part);
+                }).join('');
+            }
+
+            const beforeHtml = tokenizeSegment(q.before, false);
+            const targetHtml = `<span class="clause-highlight">${tokenizeSegment(q.target, true)}</span>`;
+            const afterHtml = tokenizeSegment(q.after, false);
+
+            container.innerHTML = `${beforeHtml}${targetHtml}${afterHtml}`;
+        }
+
+        function toggleWordSelectionMode(forceState) {
+            if (isAnswered) return;
+            wordSelectionActive = (typeof forceState === 'boolean') ? forceState : !wordSelectionActive;
+
+            const btn = document.getElementById('pick-word-btn');
+            const label = document.getElementById('pick-word-btn-label');
+            const badge = document.getElementById('selection-mode-badge');
+            const sentenceBox = document.getElementById('sentence-display');
+
+            if (wordSelectionActive) {
+                btn.className = "px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md ring-4 ring-indigo-200 transition flex items-center gap-2";
+                label.textContent = "Terminer la sélection";
+                badge.classList.remove('hidden');
+                sentenceBox.classList.add('ring-2', 'ring-amber-400', 'bg-amber-50/30', 'cursor-pointer');
+            } else {
+                btn.className = "px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition flex items-center gap-2";
+                label.textContent = "Choisir le mot";
+                badge.classList.add('hidden');
+                sentenceBox.classList.remove('ring-2', 'ring-amber-400', 'bg-amber-50/30', 'cursor-pointer');
+            }
+        }
+
+        function handleWordClick(el) {
+            if (isAnswered) return;
+            if (!wordSelectionActive) {
+                toggleWordSelectionMode(true);
+            }
+
+            const id = parseInt(el.dataset.tokenId, 10);
+            const text = el.dataset.word;
+            const norm = el.dataset.norm;
+
+            const existingIdx = selectedWordTokens.findIndex(t => t.id === id);
+            if (existingIdx >= 0) {
+                selectedWordTokens.splice(existingIdx, 1);
+                el.classList.remove('bg-indigo-600', 'text-white', 'font-bold', 'shadow-sm', 'scale-105');
+            } else {
+                selectedWordTokens.push({ id, text, norm });
+                selectedWordTokens.sort((a, b) => a.id - b.id);
+                el.classList.add('bg-indigo-600', 'text-white', 'font-bold', 'shadow-sm', 'scale-105');
+            }
+
+            renderSelectedWordsBadges();
+        }
+
+        function removeSelectedWordById(id) {
+            if (isAnswered) return;
+            selectedWordTokens = selectedWordTokens.filter(t => t.id !== id);
+            const el = document.querySelector(`.word-token[data-token-id="${id}"]`);
+            if (el) {
+                el.classList.remove('bg-indigo-600', 'text-white', 'font-bold', 'shadow-sm', 'scale-105');
+            }
+            renderSelectedWordsBadges();
+        }
+
+        function clearSelectedWords() {
+            selectedWordTokens = [];
+            document.querySelectorAll('.word-token').forEach(el => {
+                el.classList.remove('bg-indigo-600', 'text-white', 'font-bold', 'shadow-sm', 'scale-105');
+            });
+            renderSelectedWordsBadges();
+        }
+
+        function renderSelectedWordsBadges() {
+            const container = document.getElementById('selected-words-container');
+            const clearBtn = document.getElementById('clear-words-btn');
+
+            if (selectedWordTokens.length === 0) {
+                clearBtn.classList.add('hidden');
+                container.innerHTML = `<span class="text-xs italic text-slate-400">Aucun mot sélectionné pour l'instant (si la proposition est indépendante ou principale, laisse vide).</span>`;
+                return;
+            }
+
+            if (!isAnswered) {
+                clearBtn.classList.remove('hidden');
+            }
+
+            container.innerHTML = selectedWordTokens.map(t => `
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">
+                    <span>« ${escapeHtml(t.text)} »</span>
+                    ${!isAnswered ? `<button type="button" onclick="removeSelectedWordById(${t.id})" class="hover:text-rose-600 font-extrabold ml-0.5">✕</button>` : ''}
+                </span>
+            `).join('');
+        }
+
+        function updateTargetPanelHint(msg) {
+            document.getElementById('target-helper-text').textContent = msg;
+        }
+
+        // =========================================================================
+        // 7. LOGIQUE DU QUIZ INTERACTIF & VALIDATION SOUPLE PAR MOTS-CLÉS
+        // =========================================================================
+        function shuffleAndRestart() {
+            const matching = getFilteredQuestionsFromSelection();
+            activeQuestions = shuffleArray(matching.length > 0 ? matching : ALL_QUESTIONS);
+            currentIndex = 0;
+            score = 0;
+            answeredCount = 0;
+            isAnswered = false;
+            mistakes = [];
+            renderQuestion();
+        }
+
+        function resetQuiz() {
+            shuffleAndRestart();
+        }
+
+        function retryMistakes() {
+            if (mistakes.length === 0) return;
+            activeQuestions = shuffleArray([...mistakes]);
+            currentIndex = 0;
+            score = 0;
+            answeredCount = 0;
+            isAnswered = false;
+            mistakes = [];
+            renderQuestion();
+        }
+
+        function resetQuizState() {
+            currentIndex = 0;
+            score = 0;
+            answeredCount = 0;
+            isAnswered = false;
+            mistakes = [];
+            updateProgressUI();
+        }
+
+        function updateProgressUI() {
+            document.getElementById('score-label').textContent = `Score : ${score} / ${answeredCount}`;
+        }
+
+        function renderQuestion() {
+            const q = activeQuestions[currentIndex];
+            isAnswered = false;
+            wordSelectionActive = false;
+            selectedWordTokens = [];
+
+            updateProgressUI();
+
+            document.getElementById('question-source').textContent = q.source;
+            document.getElementById('selection-mode-badge').classList.add('hidden');
+
+            // Construire la phrase avec mots cliquables
+            buildInteractiveSentence(q);
+
+            // Réinitialiser les 2 champs
+            [natureInput, functionInput].forEach(inp => {
+                inp.value = '';
+                inp.disabled = false;
+                inp.classList.remove('border-emerald-500', 'bg-emerald-50/40', 'border-rose-500', 'bg-rose-50/40');
+                inp.classList.add('border-slate-300', 'bg-white');
+            });
+
+            document.getElementById('clear-nature-btn').classList.add('hidden');
+            document.getElementById('clear-function-btn').classList.add('hidden');
+            hideDropdown('nature');
+            hideDropdown('function');
+
+            // Réinitialiser le panneau de sélection de mots
+            toggleWordSelectionMode(false);
+            document.getElementById('pick-word-btn').disabled = false;
+            document.getElementById('pick-word-btn').classList.remove('opacity-50', 'cursor-not-allowed');
+            renderSelectedWordsBadges();
+            updateTargetPanelHint("Ex : le verbe dont elle est COD/COI/CC, le nom antécédent, le sujet dont elle est attribut…");
+
+            hintBox.classList.add('hidden');
+            hintBox.innerHTML = `<strong>💡 Indice :</strong> ${escapeHtml(q.hint)}`;
+
+            feedbackBox.classList.add('hidden');
+            submitBtn.classList.remove('hidden');
+            nextBtn.classList.add('hidden');
+
+            natureInput.focus();
+        }
+
+        function toggleHint() {
+            hintBox.classList.toggle('hidden');
+        }
+
+        function checkWordsMatch(expectedWords, userTokens) {
+            const normExpected = expectedWords.map(w => normalizeText(w)).sort();
+            const normUser = userTokens.map(t => normalizeText(t.norm)).sort();
+
+            if (normExpected.length !== normUser.length) return false;
+            for (let i = 0; i < normExpected.length; i++) {
+                if (normExpected[i] !== normUser[i]) return false;
+            }
+            return true;
+        }
+
+        // Validation souple de la NATURE (mots-clés essentiels sans accents)
+        function isNatureCorrect(userRaw, expectedNature) {
+            const u = normalizeText(userRaw);
+            const e = normalizeText(expectedNature);
+            if (!u) return false;
+            if (u === e) return true;
+
+            if (e.includes("juxtaposee")) {
+                return u.includes("juxtapos");
+            }
+            if (e.includes("coordonnee")) {
+                return u.includes("coordonn");
+            }
+            if (e === "proposition principale") {
+                return u.includes("principal") && !u.includes("subordonn");
+            }
+            if (e.includes("relative")) {
+                return u.includes("relativ");
+            }
+            if (e.includes("completive")) {
+                return u.includes("completiv") || u.includes("conjonctive pure");
+            }
+            if (e.includes("interrogative indirecte")) {
+                return u.includes("interrogativ");
+            }
+            if (e.includes("infinitive")) {
+                return u.includes("infinitiv");
+            }
+            if (e.includes("participiale")) {
+                return u.includes("participial");
+            }
+            if (e.includes("circonstancielle")) {
+                if (e.includes("temps")) return u.includes("temp");
+                if (e.includes("cause")) return u.includes("caus");
+                if (e.includes("consequence")) return u.includes("consequen");
+                if (e.includes("but")) return u.includes("but") || u.includes("final");
+                if (e.includes("hypothese")) return u.includes("hypothes") || u.includes("hypothet") || u.includes("condition");
+                if (e.includes("concession")) return u.includes("concess");
+                if (e.includes("opposition")) return u.includes("oppos");
+                if (e.includes("comparaison")) return u.includes("compar");
+            }
+            return false;
+        }
+
+        // Validation souple de la FONCTION (mots-clés essentiels sans accents)
+        function isFunctionCorrect(userRaw, expectedFunc) {
+            const u = normalizeText(userRaw);
+            const e = normalizeText(expectedFunc);
+            if (!u) return false;
+            if (u === e) return true;
+
+            if (e.startsWith("aucune fonction")) {
+                return u.includes("aucun") || u.includes("rien") || u.includes("sans") || u.includes("independant") || u.includes("principal") || u === "non" || u === "pas";
+            }
+            if (e.includes("antecedent")) {
+                return u.includes("antecedent") || (u.includes("complement") && (u.includes("nom") || u.includes("pronom")));
+            }
+            if (e.includes("(cod)")) {
+                return /\bcod\b/.test(u) || u.includes("objet direct");
+            }
+            if (e.includes("(coi)")) {
+                return /\bcoi\b/.test(u) || u.includes("objet indirect");
+            }
+            if (e === "sujet du verbe") {
+                return u.includes("sujet") && !u.includes("attribut");
+            }
+            if (e === "attribut du sujet") {
+                return u.includes("attribut");
+            }
+            if (e === "complement du nom") {
+                return u.includes("nom") && !u.includes("adjectif");
+            }
+            if (e === "complement de l'adjectif" || e === "complement de l adjectif") {
+                return u.includes("adjectif") || u.includes("adj");
+            }
+            if (e.includes("circonstanciel")) {
+                if (e.includes("temps")) return u.includes("temp");
+                if (e.includes("cause")) return u.includes("caus");
+                if (e.includes("consequence")) return u.includes("consequen");
+                if (e.includes("but")) return u.includes("but") || u.includes("final");
+                if (e.includes("hypothese")) return u.includes("hypothes") || u.includes("hypothet") || u.includes("condition");
+                if (e.includes("concession")) return u.includes("concess");
+                if (e.includes("opposition")) return u.includes("oppos");
+                if (e.includes("comparaison")) return u.includes("compar");
+            }
+            return false;
+        }
+
+        function checkAnswer() {
+            if (isAnswered) return;
+
+            const userNatureRaw = natureInput.value.trim();
+            const userFuncRaw = functionInput.value.trim();
+
+            // Vérifier que les deux champs texte sont remplis
+            if (!userNatureRaw) {
+                natureInput.classList.add('border-amber-400', 'ring-4', 'ring-amber-100');
+                setTimeout(() => natureInput.classList.remove('border-amber-400', 'ring-4', 'ring-amber-100'), 600);
+                if (autocompleteEnabled) filterField('nature', '');
+                natureInput.focus();
+                return;
+            }
+            if (!userFuncRaw) {
+                functionInput.classList.add('border-amber-400', 'ring-4', 'ring-amber-100');
+                setTimeout(() => functionInput.classList.remove('border-amber-400', 'ring-4', 'ring-amber-100'), 600);
+                if (autocompleteEnabled) filterField('function', '');
+                functionInput.focus();
+                return;
+            }
+
+            const q = activeQuestions[currentIndex];
+            const needsTargetWord = q.targetWords.length > 0;
+
+            // Si la fonction requiert un mot cible et que l'élève n'en a cliqué aucun alors qu'il a mis une fonction dépendante
+            const normUserFunc = normalizeText(userFuncRaw);
+            const userSaidNoFunction = normUserFunc.includes("aucun") || normUserFunc.includes("rien") || normUserFunc.includes("sans") || normUserFunc.includes("independant") || normUserFunc.includes("principal");
+            if (needsTargetWord && !userSaidNoFunction && selectedWordTokens.length === 0) {
+                const panel = document.getElementById('target-word-panel');
+                panel.classList.add('ring-4', 'ring-amber-300', 'border-amber-400');
+                setTimeout(() => panel.classList.remove('ring-4', 'ring-amber-300', 'border-amber-400'), 800);
+                toggleWordSelectionMode(true);
+                updateTargetPanelHint("⚠️ N'oublie pas de cliquer sur le ou les mots de la phrase dont dépend cette proposition !");
+                return;
+            }
+
+            // Verrouillage
+            isAnswered = true;
+            wordSelectionActive = false;
+            answeredCount++;
+            hideDropdown('nature');
+            hideDropdown('function');
+
+            natureInput.disabled = true;
+            functionInput.disabled = true;
+            document.getElementById('clear-nature-btn').classList.add('hidden');
+            document.getElementById('clear-function-btn').classList.add('hidden');
+            document.getElementById('clear-words-btn').classList.add('hidden');
+            document.getElementById('selection-mode-badge').classList.add('hidden');
+            document.getElementById('pick-word-btn').disabled = true;
+            document.getElementById('pick-word-btn').classList.add('opacity-50', 'cursor-not-allowed');
+            renderSelectedWordsBadges();
+
+            // 1. Évaluation souple de la NATURE
+            const natureOk = isNatureCorrect(userNatureRaw, q.nature);
+
+            // 2. Évaluation souple de la FONCTION
+            const funcOk = isFunctionCorrect(userFuncRaw, q.func);
+
+            // 3. Évaluation des MOTS CIBLES
+            const wordsOk = checkWordsMatch(q.targetWords, selectedWordTokens);
+
+            // Style visuel sur les inputs
+            natureInput.classList.remove('border-slate-300', 'bg-white');
+            natureInput.classList.add(natureOk ? 'border-emerald-500' : 'border-rose-500', natureOk ? 'bg-emerald-50/40' : 'bg-rose-50/40');
+
+            functionInput.classList.remove('border-slate-300', 'bg-white');
+            functionInput.classList.add(funcOk ? 'border-emerald-500' : 'border-rose-500', funcOk ? 'bg-emerald-50/40' : 'bg-rose-50/40');
+
+            // Mettre en évidence dans la phrase les mots attendus
+            highlightExpectedWordsInSentence(q.targetWords, wordsOk);
+
+            const allCorrect = natureOk && funcOk && wordsOk;
+
+            if (allCorrect) {
+                score++;
+                feedbackBox.className = "rounded-2xl p-5 border-2 border-emerald-200 bg-emerald-50/80 text-emerald-950 fade-in";
+                feedbackBox.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <span class="text-2xl">✅</span>
+                        <div class="space-y-1.5">
+                            <div class="font-extrabold text-emerald-800 text-base">Parfait ! Tout est juste (Nature, Fonction et Cible) !</div>
+                            <p class="text-xs sm:text-sm font-medium text-emerald-800">Réponse complète : <strong>${escapeHtml(q.nature)}</strong> • <strong>${escapeHtml(q.func)}</strong></p>
+                            <p class="text-sm text-emerald-900 leading-relaxed">${escapeHtml(q.explanation)}</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                mistakes.push(q);
+                const userWordsStr = selectedWordTokens.length > 0
+                    ? selectedWordTokens.map(t => `« ${t.text} »`).join(' + ')
+                    : "Aucun mot sélectionné";
+
+                feedbackBox.className = "rounded-2xl p-5 border-2 border-rose-200 bg-rose-50/80 text-rose-950 fade-in";
+                feedbackBox.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <span class="text-2xl">📝</span>
+                        <div class="space-y-2 w-full">
+                            <div class="font-extrabold text-rose-800 text-base">Correction détaillée :</div>
+                            <ul class="text-sm space-y-1.5 bg-white/80 p-3.5 rounded-xl border border-rose-200/80">
+                                <li class="flex flex-wrap items-center gap-1.5">
+                                    <span>${natureOk ? '✅' : '❌'}</span>
+                                    <strong class="text-slate-700">Nature :</strong>
+                                    <span class="${natureOk ? 'text-emerald-700 font-bold' : 'text-rose-700 font-bold'}">${escapeHtml(q.nature)}</span>
+                                </li>
+                                <li class="flex flex-wrap items-center gap-1.5">
+                                    <span>${funcOk ? '✅' : '❌'}</span>
+                                    <strong class="text-slate-700">Fonction :</strong>
+                                    <span class="${funcOk ? 'text-emerald-700 font-bold' : 'text-rose-700 font-bold'}">${escapeHtml(q.func)}</span>
+                                </li>
+                                <li class="flex flex-wrap items-center gap-1.5">
+                                    <span>${wordsOk ? '✅' : '❌'}</span>
+                                    <strong class="text-slate-700">Mot(s) cible(s) :</strong>
+                                    <span class="${wordsOk ? 'text-emerald-700 font-bold' : 'text-rose-700 font-bold'}">${escapeHtml(q.targetDisplay)}</span>
+                                    ${!wordsOk ? `<span class="text-xs text-slate-500">(ta sélection : ${escapeHtml(userWordsStr)})</span>` : ''}
+                                </li>
+                            </ul>
+                            <p class="text-sm text-rose-950 leading-relaxed pt-1">${escapeHtml(q.explanation)}</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            updateProgressUI();
+            feedbackBox.classList.remove('hidden');
+            submitBtn.classList.add('hidden');
+            nextBtn.classList.remove('hidden');
+            nextBtn.textContent = (currentIndex === activeQuestions.length - 1) ? "Voir mes résultats 🏆" : "Question suivante →";
+            nextBtn.focus();
+        }
+
+        function highlightExpectedWordsInSentence(expectedWords, wordsOk) {
+            const normExpectedSet = new Set(expectedWords.map(w => normalizeText(w)));
+            const tokens = document.querySelectorAll('.word-token');
+
+            tokens.forEach(el => {
+                const norm = el.dataset.norm;
+                if (normExpectedSet.has(norm)) {
+                    el.className = "word-token inline-block rounded-lg px-1.5 py-0.5 mx-0.5 bg-emerald-600 text-white font-bold shadow-sm";
+                } else {
+                    el.className = "word-token inline-block rounded-md px-1 -mx-0.5 text-slate-700";
+                }
+            });
+        }
+
+        function nextQuestion() {
+            if (currentIndex < activeQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                // Boucle infinie : on mélange à nouveau les questions et on continue sans s'arrêter
+                const matching = getFilteredQuestionsFromSelection();
+                activeQuestions = shuffleArray(matching.length > 0 ? matching : ALL_QUESTIONS);
+                currentIndex = 0;
+                renderQuestion();
+            }
+        }
+
+        function showResults() {
+            // Non utilisé en mode boucle infinie continue, mais conservé si besoin
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Initialisation au chargement
+        window.onload = function() {
+            initMultiselectUI();
+            updateAutocompleteToggleUI();
+            renderQuestion();
+        };
+    </script>
+</body>
+</html>

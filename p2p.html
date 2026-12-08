@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LANLink — Serverless Local P2P Chat</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js for subtle audio notifications without external assets -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
+
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-slate-900/80 backdrop-blur-md border-b border-slate-800 sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-purple-600 flex items-center justify-center shadow-lg shadow-brand-500/20">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg tracking-tight text-white leading-none">LANLink</h1>
+                    <p class="text-xs text-slate-400 mt-0.5">Zero-Server Local P2P Chat</p>
+                </div>
+            </div>
+
+            <!-- Connection Status Badge & Controls -->
+            <div class="flex items-center gap-3">
+                <button id="soundToggleBtn" onclick="toggleSound()" title="Toggle Notification Sound" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors">
+                    <svg id="soundOnIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                    </svg>
+                    <svg id="soundOffIcon" class="w-5 h-5 hidden text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"></path>
+                    </svg>
+                </button>
+
+                <div id="statusBadge" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 text-xs font-medium">
+                    <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span id="statusText" class="text-slate-300">Not Connected</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col">
+
+        <!-- ========================================================= -->
+        <!-- SETUP VIEW: Displayed before connection is established    -->
+        <!-- ========================================================= -->
+        <div id="setupView" class="space-y-6 my-auto">
+            
+            <!-- Profile / Nickname Card -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-base font-semibold text-white">1. Set Your Display Name</h2>
+                        <p class="text-sm text-slate-400">Choose how you appear to your peer on the network.</p>
+                    </div>
+                    <div class="flex items-center gap-2 w-full sm:w-auto">
+                        <input type="text" id="nicknameInput" maxlength="24" placeholder="Enter your name..." 
+                            class="w-full sm:w-64 bg-slate-950 border border-slate-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition-all">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Connection Mode Selection Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+                <!-- OPTION A: HOST (Create Chat Room via WebRTC) -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 flex flex-col justify-between shadow-xl">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-brand-500/10 text-brand-400 border border-brand-500/20">Device 1 • Host</span>
+                            <svg class="w-5 h-5 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-1">Create Chat Room</h3>
+                        <p class="text-sm text-slate-400 mb-5">Start a new P2P room and generate an invite code to share with another device.</p>
+
+                        <!-- Host Action Step 1 -->
+                        <div id="hostStep1">
+                            <button id="createRoomBtn" onclick="startAsHost()" class="w-full py-3 px-4 bg-brand-600 hover:bg-brand-500 active:bg-brand-700 text-white font-semibold rounded-xl shadow-lg shadow-brand-600/20 transition-all flex items-center justify-center gap-2">
+                                <span>Generate Invite Code</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </button>
+                        </div>
+
+                        <!-- Host Action Step 2 (Hidden until offer generated) -->
+                        <div id="hostStep2" class="hidden space-y-4">
+                            <div>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <label class="text-xs font-semibold uppercase tracking-wider text-brand-400">Step A: Copy & Send Offer</label>
+                                    <button onclick="copyField('hostOfferText', 'Offer code copied! Send it to your friend.')" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded-lg transition-colors">Copy Code</button>
+                                </div>
+                                <textarea id="hostOfferText" readonly rows="3" placeholder="Gathering local network candidates..." 
+                                    class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs font-mono text-slate-300 resize-none outline-none"></textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-1.5">Step B: Paste Guest's Answer</label>
+                                <textarea id="hostAnswerInput" rows="3" placeholder="Paste the Answer code your friend sends back..." 
+                                    class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl p-2.5 text-xs font-mono text-white placeholder-slate-600 resize-none outline-none"></textarea>
+                            </div>
+
+                            <button onclick="completeHostConnection()" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl shadow-lg shadow-emerald-600/20 transition-all">
+                                Connect Now
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-slate-800/80 text-xs text-slate-500">
+                        Works across phones, laptops & tablets on the same Wi-Fi.
+                    </div>
+                </div>
+
+                <!-- OPTION B: GUEST (Join Chat Room via WebRTC) -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 flex flex-col justify-between shadow-xl">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-purple-500/10 text-purple-400 border border-purple-500/20">Device 2 • Guest</span>
+                            <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-1">Join Chat Room</h3>
+                        <p class="text-sm text-slate-400 mb-5">Paste the Host's invite code to generate your reply code.</p>
+
+                        <!-- Guest Action Step 1 -->
+                        <div id="guestStep1" class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-purple-400 mb-1.5">Step A: Paste Host's Offer</label>
+                                <textarea id="guestOfferInput" rows="3" placeholder="Paste the Host's Offer code here..." 
+                                    class="w-full bg-slate-950 border border-slate-700 focus:border-purple-500 rounded-xl p-2.5 text-xs font-mono text-white placeholder-slate-600 resize-none outline-none"></textarea>
+                            </div>
+                            <button id="joinRoomBtn" onclick="startAsGuest()" class="w-full py-3 px-4 bg-purple-600 hover:bg-purple-500 active:bg-purple-700 text-white font-semibold rounded-xl shadow-lg shadow-purple-600/20 transition-all">
+                                Generate Answer Code
+                            </button>
+                        </div>
+
+                        <!-- Guest Action Step 2 (Hidden until answer generated) -->
+                        <div id="guestStep2" class="hidden space-y-3">
+                            <div>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <label class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Step B: Send Answer Back</label>
+                                    <button onclick="copyField('guestAnswerText', 'Answer code copied! Send it back to the Host.')" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-2.5 py-1 rounded-lg transition-colors">Copy Answer</button>
+                                </div>
+                                <textarea id="guestAnswerText" readonly rows="4" placeholder="Generating answer..." 
+                                    class="w-full bg-slate-950 border border-emerald-500/40 rounded-xl p-2.5 text-xs font-mono text-emerald-300 resize-none outline-none"></textarea>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-2.5 text-xs text-slate-300">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0"></span>
+                                <span>Waiting for Host to paste your answer...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-slate-800/80 text-xs text-slate-500">
+                        Direct encrypted WebRTC DataChannel connection.
+                    </div>
+                </div>
+
+                <!-- OPTION C: SAME-BROWSER INSTANT SYNC (BroadcastChannel) -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 flex flex-col justify-between shadow-xl">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">Same Browser • Zero-Config</span>
+                            <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-1">Same-Browser Tabs</h3>
+                        <p class="text-sm text-slate-400 mb-5">Testing on one computer? Open this file in two tabs on the same browser for instant zero-copy chat.</p>
+
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Local Channel Name</label>
+                                <input type="text" id="bcChannelInput" value="lanlink-room-1" 
+                                    class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                            </div>
+                            <button onclick="connectBroadcastChannel()" class="w-full py-3 px-4 bg-cyan-600 hover:bg-cyan-500 active:bg-cyan-700 text-white font-semibold rounded-xl shadow-lg shadow-cyan-600/20 transition-all">
+                                Instant Tab Connect
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-slate-800/80 text-xs text-slate-500">
+                        Uses HTML5 BroadcastChannel API (same browser profile).
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Step-by-Step Guide Accordion / Info Panel -->
+            <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 sm:p-6">
+                <h4 class="text-sm font-semibold text-white flex items-center gap-2 mb-3">
+                    <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    How to connect two devices on the same Wi-Fi network without a server:
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs text-slate-300">
+                    <div class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800/80">
+                        <span class="text-brand-400 font-bold block mb-1">Step 1: Open File</span>
+                        Open this HTML file on both devices (e.g., via AirDrop, local file share, USB, or a simple local HTTP server) connected to the same Wi-Fi.
+                    </div>
+                    <div class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800/80">
+                        <span class="text-brand-400 font-bold block mb-1">Step 2: Create Offer</span>
+                        On <strong>Device 1 (Host)</strong>, click <em>Generate Invite Code</em> and copy the text block. Send it to Device 2 (via Notes, AirDrop, Bluetooth, or local message).
+                    </div>
+                    <div class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800/80">
+                        <span class="text-purple-400 font-bold block mb-1">Step 3: Create Answer</span>
+                        On <strong>Device 2 (Guest)</strong>, paste the Offer code, click <em>Generate Answer Code</em>, and send the resulting Answer text back to Device 1.
+                    </div>
+                    <div class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800/80">
+                        <span class="text-emerald-400 font-bold block mb-1">Step 4: Direct P2P Chat</span>
+                        On <strong>Device 1</strong>, paste the Answer code and click <em>Connect Now</em>. Both devices will connect directly over your LAN!
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- CHAT VIEW: Displayed once P2P DataChannel / BC is open    -->
+        <!-- ========================================================= -->
+        <div id="chatView" class="hidden flex-1 flex flex-col bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden max-h-[calc(100vh-7.5rem)]">
+            
+            <!-- Chat Header Bar -->
+            <div class="px-4 sm:px-6 py-3.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div id="peerAvatar" class="w-10 h-10 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center font-bold text-slate-950 text-sm shadow-md">
+                        P2P
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 id="peerNameDisplay" class="font-semibold text-white text-sm sm:text-base">Connected Peer</h3>
+                            <span id="connectionModeTag" class="text-[11px] px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">WebRTC LAN</span>
+                        </div>
+                        <p id="typingIndicator" class="text-xs text-slate-400 h-4">End-to-end encrypted local peer connection</p>
+                    </div>
+                </div>
+
+                <button onclick="disconnectChat()" class="px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 text-xs font-semibold transition-colors">
+                    Disconnect
+                </button>
+            </div>
+
+            <!-- Messages Scroll Feed -->
+            <div id="messagesContainer" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-slate-950/50 scroll-smooth">
+                <!-- System Welcome Banner -->
+                <div class="flex justify-center">
+                    <div class="px-3.5 py-1.5 rounded-full bg-slate-800/80 border border-slate-700/70 text-xs text-slate-400 text-center">
+                        🔒 Direct peer-to-peer tunnel established. Messages stay strictly on your local network.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Message Composer Footer -->
+            <div class="p-3 sm:p-4 bg-slate-900 border-t border-slate-800">
+                <form id="messageForm" onsubmit="handleSendMessage(event)" class="flex items-center gap-2 sm:gap-3">
+                    <input type="text" id="messageInput" autocomplete="off" placeholder="Type a message..." 
+                        class="flex-1 bg-slate-950 border border-slate-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-all">
+                    <button type="submit" id="sendBtn" class="px-5 py-3 bg-brand-600 hover:bg-brand-500 active:bg-brand-700 text-white font-semibold rounded-xl shadow-lg shadow-brand-600/20 transition-all flex items-center gap-2 shrink-0">
+                        <span class="hidden sm:inline">Send</span>
+                        <svg class="w-4 h-4 rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+        // =========================================================================
+        // APPLICATION STATE & CONFIGURATION
+        // =========================================================================
+        const state = {
+            nickname: '',
+            peerNickname: 'Peer',
+            mode: null, // 'webrtc-host' | 'webrtc-guest' | 'broadcast'
+            pc: null,   // RTCPeerConnection instance
+            dc: null,   // RTCDataChannel instance
+            bc: null,   // BroadcastChannel instance
+            connected: false,
+            soundEnabled: true,
+            typingTimeout: null,
+            lastTypingSent: 0
+        };
+
+        // Initialize random friendly default nickname
+        const adjectives = ['Swift', 'Local', 'Cosmic', 'Neon', 'Quantum', 'Solar', 'Pixel', 'Echo'];
+        const nouns = ['Fox', 'Node', 'Falcon', 'Pulse', 'Wave', 'Spark', 'Link', 'Rover'];
+        const defaultNick = `${adjectives[Math.floor(Math.random() * adjectives.length)]}${nouns[Math.floor(Math.random() * nouns.length)]}`;
+        document.getElementById('nicknameInput').value = defaultNick;
+
+        // =========================================================================
+        // UI HELPERS & NOTIFICATIONS
+        // =========================================================================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            
+            const colors = {
+                info: 'bg-slate-800 border-slate-700 text-slate-100',
+                success: 'bg-emerald-950/95 border-emerald-700/70 text-emerald-200',
+                error: 'bg-rose-950/95 border-rose-700/70 text-rose-200'
+            };
+
+            toast.className = `${colors[type] || colors.info} border px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-medium flex items-center justify-between gap-3 pointer-events-auto transition-all duration-300 transform translate-y-0 opacity-100`;
+            toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+            
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function updateConnectionBadge(status, label) {
+            const dot = document.getElementById('statusDot');
+            const text = document.getElementById('statusText');
+            text.textContent = label;
+
+            dot.className = 'w-2.5 h-2.5 rounded-full ';
+            if (status === 'connected') {
+                dot.className += 'bg-emerald-400 shadow-sm shadow-emerald-400';
+            } else if (status === 'connecting') {
+                dot.className += 'bg-amber-400 animate-ping';
+            } else {
+                dot.className += 'bg-slate-500';
+            }
+        }
+
+        function copyField(elementId, successMsg) {
+            const el = document.getElementById(elementId);
+            if (!el || !el.value) {
+                showToast('Nothing to copy yet!', 'error');
+                return;
+            }
+            el.select();
+            el.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast(successMsg, 'success');
+            } catch (err) {
+                showToast('Could not auto-copy. Please select and copy manually.', 'error');
+            }
+        }
+
+        function getNickname() {
+            const val = document.getElementById('nicknameInput').value.trim();
+            return val || defaultNick;
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function formatTime(date = new Date()) {
+            return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // =========================================================================
+        // AUDIO NOTIFICATIONS (Tone.js)
+        // =========================================================================
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            document.getElementById('soundOnIcon').classList.toggle('hidden', !state.soundEnabled);
+            document.getElementById('soundOffIcon').classList.toggle('hidden', state.soundEnabled);
+            showToast(state.soundEnabled ? 'Notification sounds enabled' : 'Notification sounds muted', 'info');
+        }
+
+        function playPing(isConnect = false) {
+            if (!state.soundEnabled || typeof Tone === 'undefined') return;
+            try {
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                const synth = new Tone.Synth({
+                    oscillator: { type: 'sine' },
+                    envelope: { attack: 0.01, decay: 0.15, sustain: 0.02, release: 0.2 }
+                }).toDestination();
+                synth.volume.value = -12;
+
+                if (isConnect) {
+                    synth.triggerAttackRelease('C5', '16n', Tone.now());
+                    synth.triggerAttackRelease('G5', '16n', Tone.now() + 0.1);
+                } else {
+                    synth.triggerAttackRelease('E5', '16n');
+                }
+            } catch (e) {
+                // Ignore audio context autoplay restrictions if user hasn't interacted yet
+            }
+        }
+
+        // =========================================================================
+        // WEBRTC ENGINE (SERVERLESS MANUAL SDP SIGNALING OVER LAN)
+        // =========================================================================
+        function createPeerConnection() {
+            // Empty iceServers ensures WebRTC relies purely on local host/mDNS candidates
+            // so it works 100% offline/intranet without needing external STUN/TURN servers!
+            const config = { iceServers: [] };
+            const pc = new RTCPeerConnection(config);
+
+            pc.oniceconnectionstatechange = () => {
+                const iceState = pc.iceConnectionState;
+                if (iceState === 'connected' || iceState === 'completed') {
+                    updateConnectionBadge('connected', 'Connected (LAN P2P)');
+                } else if (iceState === 'disconnected' || iceState === 'failed' || iceState === 'closed') {
+                    if (state.connected) {
+                        appendSystemMessage('Peer disconnected from the session.');
+                        updateConnectionBadge('disconnected', 'Disconnected');
+                        state.connected = false;
+                    }
+                }
+            };
+
+            return pc;
+        }
+
+        // Wait until all local ICE candidates are gathered so the SDP bundle is self-contained
+        function gatherCompleteSDP(pc) {
+            return new Promise((resolve) => {
+                if (pc.iceGatheringState === 'complete') {
+                    resolve(pc.localDescription);
+                    return;
+                }
+                const timeout = setTimeout(() => {
+                    resolve(pc.localDescription);
+                }, 2500); // Fallback timeout in case an interface hangs
+
+                pc.onicegatheringstatechange = () => {
+                    if (pc.iceGatheringState === 'complete') {
+                        clearTimeout(timeout);
+                        resolve(pc.localDescription);
+                    }
+                };
+            });
+        }
+
+        // Encode SDP + Host Nickname into compact Base64 string for easy copy-paste
+        function encodeSignalPayload(sdp, nickname) {
+            const payload = {
+                s: sdp,
+                n: nickname
+            };
+            return btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+        }
+
+        function decodeSignalPayload(encodedStr) {
+            const clean = encodedStr.trim();
+            // Support either Base64 encoded payload or raw SDP JSON
+            if (clean.startsWith('{')) {
+                const parsed = JSON.parse(clean);
+                return parsed.s ? parsed : { s: parsed, n: 'Peer' };
+            }
+            const jsonStr = decodeURIComponent(escape(atob(clean)));
+            return JSON.parse(jsonStr);
+        }
+
+        function setupDataChannel(dc) {
+            state.dc = dc;
+
+            dc.onopen = () => {
+                state.connected = true;
+                // Send handshake with current nickname
+                sendProtocolPacket({ type: 'handshake', nickname: getNickname() });
+                enterChatRoom('WebRTC LAN');
+                playPing(true);
+            };
+
+            dc.onmessage = (event) => {
+                handleIncomingData(event.data);
+            };
+
+            dc.onclose = () => {
+                if (state.connected) {
+                    appendSystemMessage('Connection closed by peer.');
+                    updateConnectionBadge('disconnected', 'Disconnected');
+                    state.connected = false;
+                }
+            };
+        }
+
+        // HOST FLOW: Step 1 -> Create Offer
+        async function startAsHost() {
+            try {
+                state.nickname = getNickname();
+                state.mode = 'webrtc-host';
+                updateConnectionBadge('connecting', 'Generating Offer...');
+
+                const btn = document.getElementById('createRoomBtn');
+                btn.disabled = true;
+                btn.textContent = 'Gathering Local IP Candidates...';
+
+                state.pc = createPeerConnection();
+                const dc = state.pc.createDataChannel('lan-chat', { ordered: true });
+                setupDataChannel(dc);
+
+                const offer = await state.pc.createOffer();
+                await state.pc.setLocalDescription(offer);
+
+                const fullOffer = await gatherCompleteSDP(state.pc);
+                const encodedOffer = encodeSignalPayload(fullOffer, state.nickname);
+
+                document.getElementById('hostStep1').classList.add('hidden');
+                document.getElementById('hostStep2').classList.remove('hidden');
+                document.getElementById('hostOfferText').value = encodedOffer;
+
+                updateConnectionBadge('connecting', 'Waiting for Answer...');
+                showToast('Invite code generated! Copy and send it to Device 2.', 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Failed to initialize WebRTC Host: ' + err.message, 'error');
+            }
+        }
+
+        // HOST FLOW: Step 2 -> Accept Guest Answer
+        async function completeHostConnection() {
+            const rawAnswer = document.getElementById('hostAnswerInput').value.trim();
+            if (!rawAnswer) {
+                showToast('Please paste the Answer code from your friend first.', 'error');
+                return;
+            }
+
+            try {
+                const payload = decodeSignalPayload(rawAnswer);
+                if (payload.n) state.peerNickname = payload.n;
+
+                await state.pc.setRemoteDescription(new RTCSessionDescription(payload.s));
+                updateConnectionBadge('connecting', 'Establishing P2P Link...');
+            } catch (err) {
+                console.error(err);
+                showToast('Invalid Answer code. Make sure you copied the entire text.', 'error');
+            }
+        }
+
+        // GUEST FLOW: Step 1 -> Paste Offer & Generate Answer
+        async function startAsGuest() {
+            const rawOffer = document.getElementById('guestOfferInput').value.trim();
+            if (!rawOffer) {
+                showToast('Please paste the Offer code from the Host first.', 'error');
+                return;
+            }
+
+            try {
+                state.nickname = getNickname();
+                state.mode = 'webrtc-guest';
+                updateConnectionBadge('connecting', 'Processing Offer...');
+
+                const joinBtn = document.getElementById('joinRoomBtn');
+                joinBtn.disabled = true;
+                joinBtn.textContent = 'Generating Answer...';
+
+                const payload = decodeSignalPayload(rawOffer);
+                if (payload.n) state.peerNickname = payload.n;
+
+                state.pc = createPeerConnection();
+                state.pc.ondatachannel = (event) => {
+                    setupDataChannel(event.channel);
+                };
+
+                await state.pc.setRemoteDescription(new RTCSessionDescription(payload.s));
+                const answer = await state.pc.createAnswer();
+                await state.pc.setLocalDescription(answer);
+
+                const fullAnswer = await gatherCompleteSDP(state.pc);
+                const encodedAnswer = encodeSignalPayload(fullAnswer, state.nickname);
+
+                document.getElementById('guestStep1').classList.add('hidden');
+                document.getElementById('guestStep2').classList.remove('hidden');
+                document.getElementById('guestAnswerText').value = encodedAnswer;
+
+                updateConnectionBadge('connecting', 'Waiting for Host...');
+                showToast('Answer code ready! Copy and send it back to the Host.', 'success');
+            } catch (err) {
+                console.error(err);
+                const joinBtn = document.getElementById('joinRoomBtn');
+                joinBtn.disabled = false;
+                joinBtn.textContent = 'Generate Answer Code';
+                showToast('Invalid Offer code. Check that the entire code was pasted.', 'error');
+            }
+        }
+
+        // =========================================================================
+        // BROADCAST CHANNEL ENGINE (SAME-BROWSER MULTI-TAB INSTANT SYNC)
+        // =========================================================================
+        function connectBroadcastChannel() {
+            if (!('BroadcastChannel' in window)) {
+                showToast('BroadcastChannel is not supported in this browser.', 'error');
+                return;
+            }
+
+            const channelName = document.getElementById('bcChannelInput').value.trim() || 'lanlink-room-1';
+            state.nickname = getNickname();
+            state.mode = 'broadcast';
+
+            state.bc = new BroadcastChannel(channelName);
+            state.bc.onmessage = (event) => {
+                handleIncomingData(event.data);
+            };
+
+            state.connected = true;
+            enterChatRoom(`Tab Sync (${channelName})`);
+            sendProtocolPacket({ type: 'handshake', nickname: state.nickname });
+            playPing(true);
+            showToast(`Joined local tab channel "${channelName}"`, 'success');
+        }
+
+        // =========================================================================
+        // MESSAGING PROTOCOL & CHAT UI
+        // =========================================================================
+        function sendProtocolPacket(obj) {
+            const raw = JSON.stringify(obj);
+            if (state.mode === 'broadcast' && state.bc) {
+                state.bc.postMessage(raw);
+            } else if (state.dc && state.dc.readyState === 'open') {
+                state.dc.send(raw);
+            }
+        }
+
+        function handleIncomingData(rawData) {
+            try {
+                const packet = typeof rawData === 'string' ? JSON.parse(rawData) : rawData;
+
+                if (packet.type === 'handshake') {
+                    const isNewPeer = state.peerNickname !== packet.nickname;
+                    state.peerNickname = packet.nickname || 'Peer';
+                    updatePeerHeader();
+                    if (isNewPeer && state.mode === 'broadcast') {
+                        // Reply back so the newly opened tab learns our name too
+                        sendProtocolPacket({ type: 'handshake-ack', nickname: getNickname() });
+                        appendSystemMessage(`${state.peerNickname} joined the tab channel.`);
+                    }
+                } else if (packet.type === 'handshake-ack') {
+                    state.peerNickname = packet.nickname || 'Peer';
+                    updatePeerHeader();
+                } else if (packet.type === 'chat') {
+                    clearPeerTyping();
+                    appendMessageBubble({
+                        sender: packet.nickname || state.peerNickname,
+                        text: packet.text,
+                        timestamp: packet.timestamp || formatTime(),
+                        isSelf: false
+                    });
+                    playPing(false);
+                } else if (packet.type === 'typing') {
+                    showPeerTyping(packet.nickname || state.peerNickname);
+                } else if (packet.type === 'leave') {
+                    appendSystemMessage(`${packet.nickname || state.peerNickname} left the chat.`);
+                }
+            } catch (e) {
+                console.error('Failed to parse incoming packet:', e);
+            }
+        }
+
+        function enterChatRoom(modeLabel) {
+            document.getElementById('setupView').classList.add('hidden');
+            document.getElementById('chatView').classList.remove('hidden');
+            document.getElementById('connectionModeTag').textContent = modeLabel;
+            updateConnectionBadge('connected', 'Connected');
+            updatePeerHeader();
+            document.getElementById('messageInput').focus();
+        }
+
+        function updatePeerHeader() {
+            const name = state.peerNickname || 'Connected Peer';
+            document.getElementById('peerNameDisplay').textContent = name;
+            document.getElementById('peerAvatar').textContent = name.slice(0, 2).toUpperCase();
+        }
+
+        function handleSendMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('messageInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            if (!state.connected) {
+                showToast('Not connected to a peer.', 'error');
+                return;
+            }
+
+            const timestamp = formatTime();
+            const myName = getNickname();
+
+            sendProtocolPacket({
+                type: 'chat',
+                nickname: myName,
+                text: text,
+                timestamp: timestamp
+            });
+
+            appendMessageBubble({
+                sender: myName,
+                text: text,
+                timestamp: timestamp,
+                isSelf: true
+            });
+
+            input.value = '';
+            input.focus();
+        }
+
+        function appendMessageBubble({ sender, text, timestamp, isSelf }) {
+            const container = document.getElementById('messagesContainer');
+            const wrapper = document.createElement('div');
+            wrapper.className = `flex flex-col ${isSelf ? 'items-end' : 'items-start'} max-w-full`;
+
+            const bubbleClasses = isSelf
+                ? 'bg-brand-600 text-white rounded-2xl rounded-br-sm shadow-md shadow-brand-600/10'
+                : 'bg-slate-800 text-slate-100 border border-slate-700/80 rounded-2xl rounded-bl-sm shadow-md';
+
+            wrapper.innerHTML = `
+                <div class="flex items-baseline gap-2 mb-1 px-1">
+                    <span class="text-xs font-semibold ${isSelf ? 'text-brand-400' : 'text-emerald-400'}">${escapeHtml(isSelf ? 'You' : sender)}</span>
+                    <span class="text-[11px] text-slate-500">${escapeHtml(timestamp)}</span>
+                </div>
+                <div class="${bubbleClasses} px-4 py-2.5 text-sm leading-relaxed break-words max-w-[85%] sm:max-w-[70%]">
+                    ${escapeHtml(text)}
+                </div>
+            `;
+
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function appendSystemMessage(text) {
+            const container = document.getElementById('messagesContainer');
+            const div = document.createElement('div');
+            div.className = 'flex justify-center my-2';
+            div.innerHTML = `
+                <div class="px-3 py-1 rounded-full bg-slate-800/70 border border-slate-700/60 text-xs text-slate-400">
+                    ${escapeHtml(text)}
+                </div>
+            `;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // Typing indicator listener
+        document.getElementById('messageInput').addEventListener('input', () => {
+            if (!state.connected) return;
+            const now = Date.now();
+            if (now - state.lastTypingSent > 1500) {
+                state.lastTypingSent = now;
+                sendProtocolPacket({ type: 'typing', nickname: getNickname() });
+            }
+        });
+
+        function showPeerTyping(name) {
+            const indicator = document.getElementById('typingIndicator');
+            indicator.textContent = `${name} is typing...`;
+            indicator.classList.add('text-emerald-400');
+            clearTimeout(state.typingTimeout);
+            state.typingTimeout = setTimeout(clearPeerTyping, 2200);
+        }
+
+        function clearPeerTyping() {
+            const indicator = document.getElementById('typingIndicator');
+            indicator.textContent = 'End-to-end encrypted local peer connection';
+            indicator.classList.remove('text-emerald-400');
+        }
+
+        function disconnectChat() {
+            if (state.connected) {
+                sendProtocolPacket({ type: 'leave', nickname: getNickname() });
+            }
+            if (state.dc) {
+                state.dc.close();
+                state.dc = null;
+            }
+            if (state.pc) {
+                state.pc.close();
+                state.pc = null;
+            }
+            if (state.bc) {
+                state.bc.close();
+                state.bc = null;
+            }
+
+            state.connected = false;
+            state.mode = null;
+
+            // Reset Setup View UI
+            document.getElementById('chatView').classList.add('hidden');
+            document.getElementById('setupView').classList.remove('hidden');
+
+            document.getElementById('hostStep1').classList.remove('hidden');
+            document.getElementById('hostStep2').classList.add('hidden');
+            const createBtn = document.getElementById('createRoomBtn');
+            createBtn.disabled = false;
+            createBtn.innerHTML = '<span>Generate Invite Code</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>';
+            document.getElementById('hostOfferText').value = '';
+            document.getElementById('hostAnswerInput').value = '';
+
+            document.getElementById('guestStep1').classList.remove('hidden');
+            document.getElementById('guestStep2').classList.add('hidden');
+            const joinBtn = document.getElementById('joinRoomBtn');
+            joinBtn.disabled = false;
+            joinBtn.textContent = 'Generate Answer Code';
+            document.getElementById('guestOfferInput').value = '';
+            document.getElementById('guestAnswerText').value = '';
+
+            updateConnectionBadge('disconnected', 'Not Connected');
+            showToast('Disconnected from session.', 'info');
+        }
+
+        // Notify peer cleanly if tab closes
+        window.addEventListener('beforeunload', () => {
+            if (state.connected) {
+                sendProtocolPacket({ type: 'leave', nickname: getNickname() });
+            }
+        });
+    </script>
+</body>
+</html>
